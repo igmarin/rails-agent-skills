@@ -144,12 +144,12 @@
     },
     "respond-to-review": {
       "moved_to": "igmarin/ruby-core-skills",
-      "message": "This skill has moved to ruby-core-skills.",
+      "message": "Merged into ruby-core-skills code-workflow (Review mode).",
       "removed_in": "7.0.0"
     },
     "skill-router": {
-      "moved_to": "igmarin/ruby-core-skills",
-      "message": "This skill has moved to ruby-core-skills.",
+      "moved_to": "igmarin/agnostic-planning-skills",
+      "message": "Replaced by work-router in agnostic-planning-skills.",
       "removed_in": "7.0.0"
     }
   }

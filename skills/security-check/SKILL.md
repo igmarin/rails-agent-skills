@@ -131,4 +131,4 @@ Load these files only when their specific content is needed:
 | **code-review** | For full code review including non-security concerns |
 | **review-architecture** | When security issues stem from architectural problems |
 | **review-migration** | When reviewing migration security (data exposure, constraints) |
-| **security-review-process** *(from ruby-core-skills)* | Process discipline: OWASP checklist, Ruby-level security concerns |
+| **code-workflow** *(Security mode, from ruby-core-skills)* | Ruby-level security review: untrusted input, authorization boundaries |

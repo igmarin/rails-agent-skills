@@ -135,7 +135,6 @@ Group findings by severity. The canonical output shape is shown below; [assets/e
 
 | Skill | When to chain |
 |-------|---------------|
-| **respond-to-review** | When receiving feedback and deciding implementation |
+| **code-workflow** *(Review mode, from ruby-core-skills)* | When receiving feedback and deciding implementation |
 | **review-architecture** | When review reveals structural problems |
 | **review-migration** | When reviewing migrations on large tables |
-| **review-process** *(from ruby-core-skills)* | Process discipline: severity levels, structured findings format, re-review criteria |
