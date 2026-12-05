@@ -213,7 +213,7 @@ docker-build:
 ```yaml
 # .rubocop.yml
 AllCops:
-  TargetRubyVersion: 3.2
+  TargetRubyVersion: 4.0
   Exclude:
     - 'db/schema.rb'
     - 'bin/*'

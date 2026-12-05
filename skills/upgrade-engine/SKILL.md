@@ -31,7 +31,7 @@ DO NOT ship compatibility changes without verifying both autoloading and full su
 1. Define supported Ruby and Rails versions — state them in gemspec and README.
 2. Run `bundle exec rake zeitwerk:check` — file paths must match constant names exactly (e.g. `my_engine/widget_policy.rb` → `MyEngine::WidgetPolicy`).
 3. Check initializer behavior across boot and reload — use `config.to_prepare` for reload-sensitive hooks; hooks placed at load time are reload-unsafe in development.
-4. Verify gemspec dependency bounds match tested versions: `spec.add_dependency "rails", ">= 7.0", "< 8.0"` — bounds must reflect what CI actually tests. Unbounded or overclaiming constraints (`>= 5.2` without testing 5.2/6.x) are silent incompatibilities.
+4. Verify gemspec dependency bounds match tested versions: `spec.add_dependency "rails", ">= 8.0", "< 8.2"` — bounds must reflect what CI actually tests. Unbounded or overclaiming constraints (`>= 5.2` without testing 5.2/6.x) are silent incompatibilities.
 5. Replace `Rails.version` branching with feature detection — version checks are brittle across patch releases:
 ```ruby
 # ❌ Bad — brittle, wrong for patch versions

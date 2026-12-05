@@ -4,8 +4,8 @@
 
 ```ruby
 # Good: narrow and tested
-spec.add_dependency "rails", ">= 7.0", "< 8.0"
-spec.required_ruby_version = ">= 3.0"
+spec.add_dependency "rails", ">= 8.0", "< 8.2"
+spec.required_ruby_version = ">= 3.3"
 
 # Bad: claims support without CI evidence
 # spec.add_dependency "rails", ">= 5.2"  # untested on 5.2/6.x
