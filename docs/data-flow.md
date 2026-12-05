@@ -8,7 +8,7 @@ This repository teaches security discipline (see `skills/security-check/SKILL.md
 
 ## Surface 1: Pre-commit hook (`hooks/pre-commit-rs-guard`)
 
-**Status:** DISABLED by default. Opt-in via `RS_GUARD_ENABLED=true`.
+**Status:** DISABLED by default. Not installed automatically: it runs only after you copy it into `.git/hooks/pre-commit`, and then only with `RS_GUARD_ENABLED=true`.
 
 **What leaves the machine:** the staged diff (`git diff --cached --unified=5`) is written to a temp file and passed to the `rs-guard` binary, which sends it to a configured LLM provider for review.
 
@@ -32,12 +32,13 @@ If either is missing, the hook exits `0` without calling any external service.
 **How to disable:**
 
 - Unset `RS_GUARD_ENABLED`, or set `RS_GUARD_ENABLED=false`.
-- Remove the hook from `hooks/hooks.json` (delete the `PreCommit` block).
+- Remove the installed hook: `rm .git/hooks/pre-commit`.
 - Do not set any provider API key in your environment.
 
 **How to enable:**
 
 ```bash
+cp hooks/pre-commit-rs-guard .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 export RS_GUARD_ENABLED=true
 export DEEPSEEK_API_KEY=sk-...   # or another provider's key
 git commit -m "..."              # hook runs rs-guard --dry-run, prints advisory review

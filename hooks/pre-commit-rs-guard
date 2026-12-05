@@ -32,7 +32,7 @@
 #
 # Install locally with: cargo install rs-guard --version 1.2.0 --locked
 #
-# Usage: This script is invoked automatically by git via hooks/hooks.json.
+# Usage: This is a manual git pre-commit hook; it runs only after you install it.
 # To install manually: cp hooks/pre-commit-rs-guard .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 
 set -euo pipefail
