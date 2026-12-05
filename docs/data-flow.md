@@ -59,7 +59,9 @@ The hook always runs with `--dry-run` and never blocks the commit. Output is inf
 - Remove the workflow file `.github/workflows/rs-guard-review.yml`, or
 - Gate it behind a label or path filter by editing the `on:` trigger.
 
-**Permissions:** the workflow uses `permissions: contents: read, pull-requests: write` and `actions/checkout` pinned to a commit SHA with `persist-credentials: false`. It falls back to `GH_PAT` if `GITHUB_TOKEN` is unavailable.
+**Permissions:** the workflow uses `permissions: contents: read, pull-requests: write` and `actions/checkout` pinned to a commit SHA with `persist-credentials: false`. It uses `GH_PAT` when that secret is set and otherwise falls back to `GITHUB_TOKEN`.
+
+`GITHUB_TOKEN` with `pull-requests: write` is sufficient to post review comments, so `GH_PAT` is optional.
 
 ## Surface 3: Binary download (`scripts/rs-guard-install.sh`)
 
