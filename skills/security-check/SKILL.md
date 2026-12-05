@@ -50,7 +50,7 @@ CREDENTIAL HANDLING (W007 — Insecure Credential Exposure Defense):
 Before writing any findings or analysis, you MUST run search and directory listing tools to find source files in the workspace (e.g. controllers, models, config files). Perform a code-level security review on the actual files found. Only if the workspace is completely empty may you return a checklist and state that no source files were provided.
 
 ### 1. Run the Scanners
-When the app is present, run `bin/brakeman` (or `bundle exec brakeman`) and `bundle exec bundler-audit check --update` (Rails 8.1 apps ship `bin/bundler-audit`). Treat results as leads: confirm each in code, and check gem versions against the live advisory database rather than hardcoded patched versions. If a tool is missing, say so instead of guessing.
+When the app is present, run `bin/brakeman` (or `bundle exec brakeman`) and `bundle exec bundler-audit check --update` (Rails 8.1 apps ship `bin/bundler-audit`). Treat results as leads: confirm each in code, and check gem versions against the live advisory database rather than hardcoded patched versions. If a tool is missing, say so instead of guessing. Report confirmed leads inside the matching Review Order section (gem advisories under 4 or 5); never add a standalone scanner section.
 
 ### Review Order
 
