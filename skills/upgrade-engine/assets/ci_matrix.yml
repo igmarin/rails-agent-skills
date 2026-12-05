@@ -21,4 +21,4 @@ jobs:
       - name: Run tests
         env:
           RAILS_VERSION: ${{ matrix.rails }}
-        run: bundle exec rake test || bundle exec rspec || true
+        run: bundle exec rake test || bundle exec rspec
