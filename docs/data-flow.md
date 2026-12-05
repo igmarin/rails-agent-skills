@@ -32,7 +32,7 @@ If either is missing, the hook exits `0` without calling any external service.
 **How to disable:**
 
 - Unset `RS_GUARD_ENABLED`, or set `RS_GUARD_ENABLED=false`.
-- Remove the installed hook: `rm .git/hooks/pre-commit`.
+- Remove `.git/hooks/pre-commit` only if it is the rs-guard copy (check with `grep -q rs-guard .git/hooks/pre-commit`); otherwise leave it and rely on unsetting `RS_GUARD_ENABLED`.
 - Do not set any provider API key in your environment.
 
 **How to enable:**
