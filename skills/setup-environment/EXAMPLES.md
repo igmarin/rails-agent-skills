@@ -58,7 +58,7 @@ volumes:
 
 ```dockerfile
 # Dockerfile
-FROM ruby:3.2-slim
+FROM ruby:4.0-slim
 
 # Install dependencies
 # Note: Command chaining with && is standard Docker practice for single RUN instructions
@@ -150,9 +150,9 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@ff740bc00a01b3a50fffc55a1071b1060eeae9dc
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
-          ruby-version: '3.2'
+          ruby-version: '4.0'
           bundler-cache: true
 
       - name: Setup Database

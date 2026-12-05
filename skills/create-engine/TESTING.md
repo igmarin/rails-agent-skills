@@ -43,7 +43,7 @@ require 'rails/all'
 
 module Dummy
   class Application < Rails::Application
-    config.load_defaults 7.0
+    config.load_defaults 8.1
     config.eager_load = false
   end
 end
@@ -210,9 +210,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-      - uses: ruby/setup-ruby@c4e5b1316158f92e3d49443a9d58b31d25ac0f8f
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
-          ruby-version: '3.2'
+          ruby-version: '4.0'
           bundler-cache: true
 
       - name: Run tests
