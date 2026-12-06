@@ -181,31 +181,31 @@ jobs:
 .PHONY: setup test lint console
 
 setup:
- bundle install
- rails db:create db:migrate db:seed
- yarn install
+	bundle install
+	rails db:create db:migrate db:seed
+	yarn install
 
 test:
- bundle exec rspec
+	bundle exec rspec
 
 lint:
- bundle exec rubocop
- bundle exec erb-lint app/views
+	bundle exec rubocop
+	bundle exec erb-lint app/views
 
 console:
- rails console
+	rails console
 
 dev:
- rails server
+	rails server
 
 docker-up:
- docker-compose up -d
+	docker-compose up -d
 
 docker-down:
- docker-compose down
+	docker-compose down
 
 docker-build:
- docker-compose build
+	docker-compose build
 ```
 
 ## RuboCop Configuration Template

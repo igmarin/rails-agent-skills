@@ -9,7 +9,6 @@ Your task is to write a thorough RSpec spec file for the `Subscription` model, c
 ## Output Specification
 
 Produce the following file:
-
 - `spec/models/subscription_spec.rb` — complete RSpec spec covering all public predicate methods on the model
 
 Do not modify or add any other files.
@@ -19,7 +18,6 @@ Do not modify or add any other files.
 The following files are provided as input. Extract them before beginning.
 
 =============== FILE: app/models/subscription.rb ===============
-
 # frozen_string_literal: true
 
 class Subscription < ApplicationRecord
@@ -27,26 +25,22 @@ class Subscription < ApplicationRecord
 
   belongs_to :user
 
-# Returns true if the subscription is still within the trial period
-
+  # Returns true if the subscription is still within the trial period
   def trial?
     created_at > TRIAL_DAYS.days.ago
   end
 
-# Returns true if the subscription's expiry date has passed
-
+  # Returns true if the subscription's expiry date has passed
   def expired?
     expires_at < Time.current
   end
 
-# Returns the number of whole days remaining before expiry (negative if expired)
-
+  # Returns the number of whole days remaining before expiry (negative if expired)
   def days_remaining
     ((expires_at - Time.current) / 1.day).ceil
   end
 
-# Returns true if the subscription is active: not expired and confirmed by billing
-
+  # Returns true if the subscription is active: not expired and confirmed by billing
   def active?
     !expired? && confirmed?
   end

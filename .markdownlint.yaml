@@ -10,3 +10,6 @@ MD029: false
 MD025: false
 MD036: false
 MD033: false
+# Makefile recipes must be indented with tabs
+MD010:
+  ignore_code_languages: [makefile]
