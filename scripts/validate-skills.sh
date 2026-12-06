@@ -254,13 +254,14 @@ section "Removed ruby-core skill references"
 # These ruby-core skills were merged into code-workflow / generate-tdd-tasks, or
 # replaced by work-router (agnostic-planning-skills). Hyphen counts as part of
 # the name so e.g. "foo-review-process" is not a false match for "review-process".
-# directory.json's deprecated_skills keys are allowed (they record the removals).
+# directory.json's deprecated_skills keys are allowed (they record the removals);
+# their values are still scanned.
 REMOVED_SKILLS_RE='(^|[^A-Za-z0-9_-])(skill-router|tdd-process|refactor-process|review-process|security-review-process|respond-to-review|test-planning-process)([^A-Za-z0-9_-]|$)'
 removed_hits=""
 while IFS= read -r f; do
   [ -z "$f" ] && continue
   if [ "$f" = "$DIRECTORY_FILE" ]; then
-    hits=$(jq 'del(.deprecated_skills)' "$f" | grep -nE "$REMOVED_SKILLS_RE" | sed "s|^|$f (filtered):|" || true)
+    hits=$(jq '.deprecated_skills |= [.[]?]' "$f" | grep -nE "$REMOVED_SKILLS_RE" | sed "s|^|$f (filtered):|" || true)
   else
     hits=$(grep -nE "$REMOVED_SKILLS_RE" "$f" | sed "s|^|$f:|" || true)
   fi

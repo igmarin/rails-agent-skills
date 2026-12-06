@@ -50,8 +50,8 @@ end
 strategy:
   matrix:
     include:
-      - { ruby: "3.2", rails: "7.1" }
-      - { ruby: "3.3", rails: "7.2" }
+      - { ruby: "3.3", rails: "8.0" }
+      - { ruby: "4.0", rails: "8.1" }
 ```
 
 ## Extended Resources

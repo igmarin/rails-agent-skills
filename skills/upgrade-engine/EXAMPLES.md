@@ -47,8 +47,8 @@ Hooks registered outside `config.to_prepare` run only once at boot and will not 
 # .github/workflows/ci.yml
 strategy:
   matrix:
-    ruby: ["3.1", "3.2", "3.3"]
-    rails: ["7.0", "7.1", "7.2"]
+    ruby: ["3.3", "3.4", "4.0"]
+    rails: ["8.0", "8.1"]
 steps:
   - name: Set Rails version
     run: bundle config set --local gemfile gemfiles/rails_${{ matrix.rails }}.gemfile

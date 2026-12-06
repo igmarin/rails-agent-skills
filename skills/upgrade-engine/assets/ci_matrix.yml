@@ -21,4 +21,5 @@ jobs:
       - name: Run tests
         env:
           RAILS_VERSION: ${{ matrix.rails }}
-        run: bundle exec rake test || bundle exec rspec
+        # Pick the engine's one runner; `rake test || rspec` would let a passing rspec hide a rake failure.
+        run: bundle exec rspec

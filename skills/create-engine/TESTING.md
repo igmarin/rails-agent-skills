@@ -43,7 +43,8 @@ require 'rails/all'
 
 module Dummy
   class Application < Rails::Application
-    config.load_defaults 8.1
+    # Match the Rails version under test so the dummy app boots across the CI matrix.
+    config.load_defaults Rails::VERSION::STRING.to_f
     config.eager_load = false
   end
 end
