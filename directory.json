@@ -2,7 +2,7 @@
   "name": "igmarin/rails-agent-skills",
   "version": "8.0.0",
   "license": "MIT",
-  "summary": "Curated library of 28 atomic skills and 9 personas for Ruby on Rails development. Organized by category: testing, code-quality, engines, infrastructure, api, context, and personas. Covers code review, architecture, security, testing (RSpec), engines, Hotwire, and TDD automation. Shared Ruby skills (YARD docs, DDD, service objects) have moved to ruby-core-skills.",
+  "summary": "Rails skills for coding agents: test-first features, pull request and migration reviews, security audits, background jobs, GraphQL, Hotwire, performance, and Rails engines. Plain-Ruby patterns live in ruby-core-skills.",
   "depends_on": [
     "igmarin/ruby-core-skills"
   ],
