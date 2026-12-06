@@ -55,22 +55,8 @@ Compare URL path vs header-based versioning approaches.
 
 ## Hybrid Approach
 
-Support both for maximum flexibility:
-
-```ruby
-# config/routes.rb
-namespace :api do
-  # Default version when not specified
-  namespace :v1 do
-    resources :users
-  end
-end
-
-# In controller or concern
-def api_version
-  # Check header first, fall back to URL path
-  header_version = request.headers['Accept']&.match(/version=(\d+)/)&.to_a&.last
-  path_version = params[:version]
-  header_version || path_version || '1'
-end
-```
+Use fixed namespaced routes for versioned URLs and the
+[allowlisted header concern](../EXAMPLES.md#header-versioning-concern) for the
+unversioned URL. If both forms can select a version on one route, define their
+precedence and resolve the selected identifier through the same fixed allowlist.
+Reject an unsupported value from either source.

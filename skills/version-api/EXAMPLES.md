@@ -77,6 +77,9 @@ end
 
 ## Header Versioning Concern
 
+This example accepts an unquoted `version` parameter and defaults to V1 when the
+parameter is omitted. The request value selects a branch in a fixed allowlist.
+
 ```ruby
 # app/controllers/concerns/api_versioning.rb
 module ApiVersioning
@@ -89,10 +92,16 @@ module ApiVersioning
   private
 
   def set_api_version
-    version = request.headers['Accept']&.match(/version=(\d+)/)&.to_a&.last || '1'
-    @api_version = "V#{version}".constantize
-  rescue NameError
-    render json: { error: 'Invalid API version' }, status: :bad_request
+    version = request.headers['Accept'].to_s[/;\s*version\s*=\s*([^;,]*)/i, 1]&.strip
+
+    case version
+    when nil, '1'
+      @api_version = ::V1
+    when '2'
+      @api_version = ::V2
+    else
+      render json: { error: 'Invalid API version' }, status: :bad_request
+    end
   end
 end
 ```

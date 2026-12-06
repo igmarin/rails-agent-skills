@@ -27,13 +27,10 @@ Implement versioning strategies for Rails APIs.
 ## HARD-GATE
 
 ```text
-GENERATED CODE SAFETY:
-- NEVER generate code that constantizes or evaluates caller-supplied version strings
-  (e.g. "V#{params[:version]}".constantize is forbidden — use an explicit allowlist).
-- NEVER generate code that passes request headers or paths unsanitized into class
-  instantiation, eval, or dynamic dispatch.
-- Allowlist-only version resolution: generated routing/concern code MUST resolve
-  version identifiers from a fixed set (V1, V2, ...), not from free-form input.
+Treat request headers and path segments as untrusted data.
+Resolve version identifiers through fixed route namespaces or an explicit mapping
+to literal Ruby constants. Use the documented default for an omitted version.
+Reject unsupported identifiers before dispatch.
 
 ALWAYS maintain backward compatibility for at least one major version
 NEVER remove endpoints without deprecation period
@@ -80,7 +77,7 @@ ALWAYS version in URL path (/api/v1/) or Accept header, never in body
    end
    ```
 
-5. **Run compatibility specs** — Execute `bundle exec rspec spec/requests/api/backward_compatibility_spec.rb` to confirm no regressions before merging.
+5. **Verify compatibility** — Follow the project's test workflow in a trusted local checkout. See [workflow.md](./references/workflow.md) for the focused spec command.
 6. **Update documentation** — Record the sunset date and migration guide for deprecated endpoints. See [workflow.md](./references/workflow.md) for the full deprecation communication workflow.
 
 ## Output Style
