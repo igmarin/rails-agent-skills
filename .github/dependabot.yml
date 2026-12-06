@@ -13,6 +13,5 @@ updates:
       prefix: "ci:"
       include: scope
 
-  # No npm/cargo/ruby dependencies are declared in this repo — the rs-guard
-  # binary is pinned via bin/rs-guard.manifest and bumped manually with a
-  # checksum update. Add ecosystems here if runtime dependencies are introduced.
+  # No npm/cargo/ruby dependencies are declared in this repo.
+  # Add ecosystems here if runtime dependencies are introduced.
