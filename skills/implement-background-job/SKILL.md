@@ -43,6 +43,7 @@ an idempotency check BEFORE the side effect.
 | Backend (Rails 8) | Solid Queue (database-backed, no Redis) |
 | Backend (Rails 7) | Sidekiq + Redis for high throughput |
 | Recurring | `config/recurring.yml` (Solid Queue) or cron/sidekiq-cron |
+| Long/batch work (Rails 8.1) | `include ActiveJob::Continuable` with `step` + cursor so a deploy or restart resumes instead of starting over; each step must still be idempotent |
 | Anti-patterns | No ActiveRecord objects as args; no `:inline`/`:async` in production; no business logic in `perform` |
 
 ## Core Process
@@ -81,6 +82,31 @@ class SendInvoiceReminderJob < ApplicationJob
   end
 end
 ```
+
+**Resumable batch job (Rails 8.1, `ActiveJob::Continuable`):**
+```ruby
+class BackfillInvoiceTotalsJob < ApplicationJob
+  include ActiveJob::Continuable
+
+  def perform(account_id)
+    @account = Account.find(account_id)
+
+    step :recalculate do |step|
+      @account.invoices.find_each(start: step.cursor) do |invoice|
+        Invoices::RecalculateTotal.call(invoice:)
+        step.advance! from: invoice.id # checkpoint: an interrupted job resumes after this record
+      end
+    end
+
+    step :notify # runs the private #notify method once :recalculate completes
+  end
+
+  private
+
+  def notify = AccountMailer.backfill_done(@account).deliver_later
+end
+```
+Interruption is only checked at `advance!`, `set!`, `checkpoint!` and between steps, so call one inside long loops. Test resumption with `interrupt_job_during_step` from `ActiveJob::Continuation::TestHelper`.
 
 **Service owns the side effect and state update:**
 ```ruby

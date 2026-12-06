@@ -103,7 +103,7 @@ Load these files only when their specific content is needed:
 ### 5. Verification Protocol
 
 Run verification after every refactoring step:
-1. Run the full test suite.
+1. Run the full test suite (`bin/ci` on Rails 8.1+ apps that have it).
 2. Read the output — check exit code, count failures.
 3. If tests fail: STOP, undo the step, investigate.
 4. If tests pass: proceed to next step.

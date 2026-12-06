@@ -71,7 +71,8 @@ code --install-extension rubocop.vscode-rubocop
 ### Final Verification (user runs)
 
 ```bash
-bundle exec rspec
+bin/ci                       # Rails 8.1+: runs the steps in config/ci.rb (style, security, tests)
+bundle exec rspec            # when the app has no bin/ci
 rails server                 # then visit http://localhost:3000
 ```
 
