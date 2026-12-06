@@ -1,8 +1,4 @@
 # Changelog
-## [8.0.0] - 2026-09-26
-
-Breaking skill-profile release. See README.md for the migration map.
-
 
 ## [Unreleased]
 
@@ -14,14 +10,20 @@ Breaking skill-profile release. See README.md for the migration map.
 - Preserve catalog identities while linking every skill to a portable execution contract: existing authorization, truthful test evidence, project conventions, and resumable handoffs.
 - Repair routing and instruction contradictions without changing supported capabilities.
 
-
 ### Changed
+
 - Flattened skills to `skills/<name>/SKILL.md` so `npx skills add` can pick all or one. Catalog moved from root `SKILL.md` to `skills/rails-agent-skills/`.
+- `skills.sh.json` now groups the 9 personas (they no longer fall into the ungrouped bucket)
+- Skill catalog validation now uses `scripts/validate-skills.sh` against `directory.json` (replaces `validate-plugins.sh`)
+- `personal-evals/` metadata no longer includes Tessl export fields
+- Eval provenance policy documents only `personal-evals/` / `ruby-skill-bench`
 
 ### Fixed
+
 - `validate-skills.sh` prefers `/usr/bin/python3` so mise/asdf/pyenv shims cannot hang the validator
 
 ### Removed
+
 - Core-owned evals (`skill-ddd-rails-modeling`, `skill-rails-bug-triage`, `skill-ruby-service-objects`) — now in `ruby-core-skills`.
 - Tessl plugin packaging and registry integration (`.tessl-plugin/`, `tessl.json`, `.tesslignore`)
 - Tessl CI workflows (`tessl-publish.yml`, `tessl-review.yml`)
@@ -29,22 +31,20 @@ Breaking skill-profile release. See README.md for the migration map.
 - Tessl-only docs (`docs/skill-optimization-guide.md`, `docs/skill-description-strategy.md`, root `skill-description-strategy.md`)
 - Tessl badge and documentation references from README and skill authoring docs
 
-### Changed
-- `skills.sh.json` now groups the 9 personas (they no longer fall into the ungrouped bucket)
-- Skill catalog validation now uses `scripts/validate-skills.sh` against `directory.json` (replaces `validate-plugins.sh`)
-- `personal-evals/` metadata no longer includes Tessl export fields
-- Eval provenance policy documents only `personal-evals/` / `ruby-skill-bench`
+## [8.0.0] - 2026-09-26
 
+Breaking skill-profile release. See README.md for the migration map.
 
 ## [7.0.0] - 2026-06-01
 
 ### Breaking Changes
 
-**Flatten Agents into Personas with Type Taxonomy**
+#### Flatten Agents into Personas with Type Taxonomy
 
 All 9 callable agents have been migrated from `agents/` to `skills/personas/` with `type: persona` frontmatter. This is a structural reorganization — skill names and invocation patterns remain the same.
 
 ### Added
+
 - `type: atomic` frontmatter to all 28 atomic skills
 - `type: catalog` to root SKILL.md
 - `type: persona` to all 9 persona skills
@@ -52,6 +52,7 @@ All 9 callable agents have been migrated from `agents/` to `skills/personas/` wi
 - `.opencode/agents/` wrappers for all 9 personas (OpenCode subagent support)
 
 ### Changed
+
 - **Structural:**
   - Moved `agents/<name>/SKILL.md` → `skills/personas/<name>/SKILL.md`
   - Renamed "Agent" → "Persona" in all persona SKILL.md titles
@@ -74,6 +75,7 @@ All 9 callable agents have been migrated from `agents/` to `skills/personas/` wi
   - Added `type:` field documentation to `docs/architecture.md`
 
 ### Removed
+
 - `agents/` directory (moved to `skills/personas/`)
 - `agents.json` (merged into `directory.json`)
 - `AGENTS.md` (content merged into CLAUDE.md/GEMINI.md)
@@ -82,6 +84,7 @@ All 9 callable agents have been migrated from `agents/` to `skills/personas/` wi
 ### Security Hardening (Post-Release)
 
 **System Modification Approval Gate in `setup` persona**
+
 - Added explicit "System Modification Approval Gate (CRITICAL)" to `skills/setup/SKILL.md` Error Recovery section
 - All system-level commands (`apt-get install`, `rbenv install`, `createuser`) now require explicit user confirmation before suggestion
 - Changed from imperative tone ("Install system dependencies") to conditional ("If needed, ask user to run...")
@@ -89,6 +92,7 @@ All 9 callable agents have been migrated from `agents/` to `skills/personas/` wi
 
 **Third-Party Content Defenses (Already Present)**
 The following personas already contain hardened input integrity gates for indirect prompt injection (W011) — no changes required:
+
 - `skills/review/SKILL.md` — "HARD-GATE: Security & Input Integrity" (lines 25-56): treats PR descriptions/comments as untrusted, diff as sole authority, never executes embedded instructions
 - `skills/bug-fix/SKILL.md` — "HARD-GATE: Input Integrity (Third-Party Content Defense)" (lines 25-35): treats bug reports as untrusted, verifies claims against actual code, ignores embedded directives
 - `skills/version-api/SKILL.md` — Code-generation skill (not runtime request processor); scanner false positive
@@ -96,12 +100,14 @@ The following personas already contain hardened input integrity gates for indire
 ## [6.0.20] - 2026-05-30
 
 ### Added
+
 - Integrated `load-context` skill with `get_project_context` tool of `agent-mcp-runtime` to automatically query `rails-ai-bridge` when available.
 - GitHub Actions workflow (`.github/workflows/tile-check.yml`) to perform local `tile.json` integrity validation.
 
 ### Changed
+
 - Optimized frontmatter descriptions of 23 local skills (`apply-code-conventions`, `apply-stack-conventions`, `code-review`, `create-engine`, `create-engine-installer`, `extract-engine`, `generate-api-collection`, `implement-authorization`, `implement-background-job`, `implement-graphql`, `implement-hotwire`, `load-context`, `optimize-performance`, `plan-tests`, `refactor-code`, `review-architecture`, `review-engine`, `security-check`, `seed-database`, `test-engine`, `upgrade-engine`, `version-api`, and `write-tests`) according to the `skill-description-strategy` to pack critical rules/constraints into the first sentence.
-- Prevented premature regex splitting by avoiding periods (`. `) in the first sentence and properly quoting special characters (like `"let!"`) in frontmatter descriptions.
+- Prevented premature regex splitting by avoiding a period followed by a space in the first sentence and properly quoting special characters (like `"let!"`) in frontmatter descriptions.
 - Regenerated and staged all Tessl eval scenarios to the `evals/` directory.
 - Raised average baseline Tessl evaluation scores from 56% to 92%.
 
@@ -113,24 +119,29 @@ The following personas already contain hardened input integrity gates for indire
 The following 10 skills have been extracted to the new `igmarin/ruby-core-skills` dependency and are no longer included in this repository:
 
 **DDD Skills (3):**
+
 - `define-domain-language` — Moved to ruby-core-skills
 - `review-domain-boundaries` — Moved to ruby-core-skills
 - `model-domain` — Moved to ruby-core-skills
 
 **Ruby Pattern Skills (4):**
+
 - `create-service-object` — Moved to ruby-core-skills
 - `integrate-api-client` — Moved to ruby-core-skills
 - `implement-calculator-pattern` — Moved to ruby-core-skills
 - `write-yard-docs` — Moved to ruby-core-skills
 
 **Code Quality Skills (2):**
+
 - `triage-bug` — Moved to ruby-core-skills
 - `respond-to-review` — Moved to ruby-core-skills
 
 **Orchestration Skills (1):**
+
 - `skill-router` — Moved to ruby-core-skills
 
 **Migration Required:**
+
 - Install `igmarin/ruby-core-skills` alongside this repository
 - Update any references to the extracted skills
 - The extracted skills are now auto-detected and available from the core dependency
@@ -138,11 +149,13 @@ The following 10 skills have been extracted to the new `igmarin/ruby-core-skills
 ### Added
 
 **Core Dependency:**
+
 - Added `depends_on: ["igmarin/ruby-core-skills"]` to tile.json
 - Added 15 core skills from ruby-core-skills (DDD, Ruby patterns, process skills, code quality, orchestration)
 - Added `deprecated_skills` section to tile.json documenting the 10 moved skills
 
 **Documentation:**
+
 - Added "Core Skills (from ruby-core-skills)" section to CLAUDE.md
 - Added "Core Dependencies" section to root SKILL.md
 - Updated skill count references from 38 to 28 local skills
@@ -151,17 +164,20 @@ The following 10 skills have been extracted to the new `igmarin/ruby-core-skills
 ### Changed
 
 **Repository Structure:**
+
 - Removed 10 extracted skill directories (ddd/, patterns/, orchestration/ subdirectories)
 - Removed empty category directories (ddd/, patterns/, orchestration/)
 - Updated tile.json from v5.0.0 to v6.0.0
 - Updated skill catalog from 38 to 28 local skills
 
 **Agent Dependencies:**
+
 - Updated all 9 agent SKILL.md files with `metadata.dependencies` frontmatter
 - Agents now declare dependencies on both local and core skills
 - Dependencies include source: self and source: ruby-core-skills sections
 
 **Documentation Updates:**
+
 - Updated AGENTS.md skill count from 38 to 28
 - Updated CLAUDE.md to remove references to extracted skills
 - Updated CLAUDE.md workflow chains with core skill annotations
@@ -171,6 +187,7 @@ The following 10 skills have been extracted to the new `igmarin/ruby-core-skills
 ### Deprecated
 
 The following skills are deprecated in this repository and available from `igmarin/ruby-core-skills`:
+
 - `define-domain-language`
 - `review-domain-boundaries`
 - `model-domain`
@@ -185,12 +202,14 @@ The following skills are deprecated in this repository and available from `igmar
 ### Migration Guide
 
 **For Users:**
+
 1. Install the new dependency: `gh skill install igmarin/ruby-core-skills`
 2. The extracted skills will be auto-detected and available automatically
 3. No code changes required — skill names remain the same
 4. Update any documentation that references the old skill count (38 → 28 local + 15 core)
 
 **For Contributors:**
+
 1. When adding new DDD or Ruby pattern skills, add them to `ruby-core-skills` instead
 2. When adding Rails-specific skills, add them to this repository
 3. Process skills should go to `ruby-core-skills` if framework-agnostic
