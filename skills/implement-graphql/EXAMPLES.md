@@ -63,7 +63,7 @@ module Resolvers
 
         # Optionally prime frequently requested records that fields may resolve through dataloader.
         # The buyer field below calls dataloader.load(object.user_id), so profiling may justify priming User.
-        user_ids = scope.reselect(:user_id).distinct.pluck(:user_id)
+        user_ids = scope.unscope(:order).distinct.pluck(:user_id) # PostgreSQL rejects DISTINCT with ORDER BY on an unselected column
         users = User.where(id: user_ids).index_by(&:id)
         dataloader.with(Sources::RecordById, User).merge(users)
 
@@ -104,20 +104,35 @@ end
 
 ## 3. Field-Level Authorization (Not Type-Level Alone)
 
-Type-level authorization is insufficient — sensitive fields need their own guard:
+Type-level authorization is insufficient — sensitive fields need their own check. graphql-ruby calls `authorized?(obj, args, ctx)` on the field class; when it returns false the field resolves to `nil` (override `Schema.unauthorized_field` to raise instead).
 
 ```ruby
-# app/graphql/types/order_type.rb
-field :internal_notes, String, null: true,
-      description: "Internal fulfillment notes — visible to admins only." do
-  # field-level guard — runs even if type-level auth passes
-  guard -> (_obj, _args, ctx) { ctx[:current_user]&.admin? }
-end
+# app/graphql/types/base_field.rb
+# frozen_string_literal: true
 
-field :payment_reference, String, null: true,
-      description: "Payment provider reference ID — restricted to finance team." do
-  guard -> (_obj, _args, ctx) { ctx[:current_user]&.finance? }
+module Types
+  class BaseField < GraphQL::Schema::Field
+    argument_class Types::BaseArgument
+
+    def initialize(*args, required_role: nil, **kwargs, &block)
+      @required_role = required_role
+      super(*args, **kwargs, &block)
+    end
+
+    def authorized?(obj, args, ctx)
+      super && (@required_role.nil? || ctx[:current_user]&.public_send(:"#{@required_role}?"))
+    end
+  end
 end
+```
+
+```ruby
+# app/graphql/types/order_type.rb (Types::BaseObject declares field_class Types::BaseField)
+field :internal_notes, String, null: true, required_role: :admin,
+      description: "Internal fulfillment notes — visible to admins only."
+
+field :payment_reference, String, null: true, required_role: :finance,
+      description: "Payment provider reference ID — restricted to finance team."
 ```
 
 ---
@@ -139,6 +154,12 @@ module Mutations
 
     field :order,  Types::OrderType, null: true,  description: "The created order, or nil on failure."
     field :errors, [String],         null: false,  description: "Validation or processing errors."
+
+    def ready?(**args)
+      raise GraphQL::ExecutionError, "Authentication required" unless context[:current_user]
+
+      super
+    end
 
     def resolve(product_id:, quantity:)
       result = Orders::CreateOrder.call(
@@ -174,14 +195,19 @@ class AppSchema < GraphQL::Schema
   mutation(Types::MutationType)
   query(Types::QueryType)
 
-  use GraphQL::Dataloader
+  use GraphQL::Dataloader # not on by default; dataloader.with fails without it
 
-  # Disable introspection in production — prevents schema enumeration
+  # Disable introspection in production for private APIs — prevents schema enumeration
   disable_introspection_entry_points if Rails.env.production?
 
   # Protect against deeply nested / expensive queries
   max_depth 10
   max_complexity 300
+  complexity_cost_calculation_mode(:future) # graphql-ruby 2.6 warns until a mode is chosen
+  default_max_page_size 50     # without it, a connection with no `first:` returns every row
+  max_query_string_tokens 5_000
+  validate_max_errors 100
+  use GraphQL::Schema::Timeout, max_seconds: 5
 end
 ```
 
@@ -232,8 +258,11 @@ RSpec.describe "Mutations::CreateOrder" do
   context "when product is out of stock" do
     before { product.update!(stock: 0) }
 
-    it "returns errors and no order" do
+    it "returns no order" do
       expect(result.dig("data", "createOrder", "order")).to be_nil
+    end
+
+    it "returns errors" do
       expect(result.dig("data", "createOrder", "errors")).not_to be_empty
     end
   end
@@ -251,9 +280,10 @@ end
 | Association loads use dataloader | `dataloader.with(Sources::RecordById, Model).load(fk)` | Section 2 |
 | Collection resolver may prime dataloader for frequently accessed associations | `dataloader.with(...).merge({ id => record })` before returning the scope when profiling supports it | Section 2 |
 | `Sources::RecordById` defined | `class Sources::RecordById < GraphQL::Dataloader::Source` | Section 2 |
-| Sensitive fields have field-level guard | `guard -> (_obj, _args, ctx) { ctx[:current_user]&.role? }` | Section 3 |
+| Sensitive fields have field-level check | `Types::BaseField#authorized?` with `required_role:` | Section 3 |
+| Mutation rejects unauthenticated calls | `ready?` raises `GraphQL::ExecutionError` | Section 4 |
 | Mutation returns `errors` array | `field :errors, [String], null: false` | Section 4 |
 | Mutation rescues StandardError | `rescue StandardError => e` with logger | Section 4 |
-| Introspection disabled in production | `disable_introspection_entry_points if Rails.env.production?` | Section 5 |
-| `max_depth` and `max_complexity` set | `max_depth 10` / `max_complexity 300` | Section 5 |
+| Introspection disabled in production (private APIs) | `disable_introspection_entry_points if Rails.env.production?` | Section 5 |
+| Depth, complexity, page size, and token limits set | `max_depth` / `max_complexity` / `default_max_page_size` / `max_query_string_tokens` | Section 5 |
 | Specs use `AppSchema.execute` | Not controller/request dispatch | Section 6 |

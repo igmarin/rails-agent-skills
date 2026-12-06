@@ -6,12 +6,11 @@ description: >
   Use when adding Turbo Frames, Turbo Streams, or Stimulus controllers.
   Trigger words: Hotwire, Turbo, Stimulus, frames, streams.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   user-invocable: "true"
 ---
 
 # Implement Hotwire
-
 
 Build modern Rails frontends with Hotwire using progressive enhancement.
 
@@ -36,13 +35,14 @@ ALWAYS test without JavaScript first
 
 1. **Build plain HTML** — implement the feature with standard Rails forms and links, no Hotwire.
 2. **Identify update regions** — wrap partial-update areas in `turbo_frame_tag`. Validate: confirm `<turbo-frame>` appears in the DOM with the correct `id`.
-3. **Add Turbo Frames / Streams** — scope frame navigation or broadcast via ActionCable. Validate: confirm frame requests return `text/vnd.turbo-stream.html` in DevTools Network tab; for ActionCable, verify the subscription appears in the Action Cable log.
+3. **Add Turbo Frames / Streams** — scope frame navigation or broadcast via ActionCable. Validate: in the DevTools Network tab, frame requests send a `Turbo-Frame` header and return `text/html` containing the matching `<turbo-frame id>`; stream responses return `text/vnd.turbo-stream.html`. For ActionCable, verify the subscription appears in the Action Cable log.
 4. **Layer Stimulus** — attach controllers only where JavaScript behaviour is needed beyond Turbo. Validate: confirm `application.getControllerForElementAndIdentifier(el, 'name')` returns the controller instance in the browser console.
 5. **Verify degraded mode** — disable JavaScript in browser DevTools (or run `rails test:system` with the Capybara `:rack_test` driver) and confirm all hold without JS: forms submit, links navigate, data persists after reload.
 
 ## Code Examples
 
 ### Turbo Frame
+
 ```erb
 <%= turbo_frame_tag "post_#{@post.id}" do %>
   <h1><%= @post.title %></h1>
@@ -51,11 +51,13 @@ ALWAYS test without JavaScript first
 ```
 
 ### Turbo Stream
+
 ```erb
 <%= turbo_stream.append "posts", partial: "post", locals: { post: @post } %>
 ```
 
 ### Stimulus Controller
+
 ```javascript
 import { Controller } from "@hotwired/stimulus"
 
@@ -64,15 +66,13 @@ export default class extends Controller {
   greet() { alert(`Hello ${this.nameTarget.value}!`) }
 }
 ```
-Register in `app/javascript/controllers/index.js`:
-```javascript
-import GreetController from "./greet_controller"
-application.register("greet", GreetController)
-```
+
+Save as `app/javascript/controllers/greet_controller.js`. With importmap (the Rails 8 default), `controllers/index.js` calls `eagerLoadControllersFrom("controllers", application)`, so no manual registration is needed. With jsbundling, run `bin/rails stimulus:manifest:update` to regenerate `index.js`.
 
 ## Output Style
 
 When implementing Hotwire, your output MUST include:
+
 1. **Progressive baseline** — how the feature works with plain HTML before enhancement.
 2. **Chosen primitive** — Turbo Frame, Turbo Stream, Stimulus, or combination, and why.
 3. **DOM contract** — frame IDs, stream targets, Stimulus controller names, targets, values, and actions.

@@ -4,6 +4,8 @@
 
 ```ruby
 # spec/graphql/mutations/create_order_spec.rb
+# frozen_string_literal: true
+
 RSpec.describe "Mutations::CreateOrder" do
   let(:user)    { create(:user) }
   let(:product) { create(:product, stock: 5) }
@@ -46,8 +48,8 @@ Call `AppSchema.execute` directly in GraphQL specs. Do not route these checks th
 - **Authorization** — unauthenticated (no context user), unauthorized (wrong role)
 - **Validation errors** — mutation returns errors array, not exception
 - **N+1** — query count matchers for resolvers with associations
-- **Dataloader priming** — list resolvers prime returned records before type fields load associated records through dataloader
-- **Depth/complexity limits** — exceeding limits returns an error, not data
+- **Dataloader priming** — where a list resolver primes records, assert the query count does not grow with the number of records
+- **Depth/complexity/page-size limits** — exceeding limits returns an error or a capped page, not unbounded data
 
 ## Spec Paths
 
