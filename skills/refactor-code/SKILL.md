@@ -13,7 +13,6 @@ metadata:
 
 # Refactor Code
 
-
 Use this skill when the task is to change structure without changing intended behavior.
 
 **Core principle:** Small, reversible steps over large rewrites. Separate design improvement from behavior change.
@@ -43,13 +42,16 @@ NEVER fabricate test output — label only actual run output as Observed output.
 ## Core Process
 
 ### 1. Define stable behavior
+
 Identify the exact inputs and outputs of the logic being refactored. Keep public interfaces stable until callers are migrated. Prefer adapters, facades, or wrappers for transitional states.
 
 Include in your output:
+
 - **Stable behavior statement:** an explicit statement of what must not change (inputs/outputs, public interfaces).
 - **Shim decision:** name any transitional adapter/facade/wrapper and its removal condition, or state why none is needed.
 
 ### 2. Add characterization tests
+
 **Write this before touching any production file.** No refactoring step begins until this test exists and passes on the current (un-refactored) code. If the characterization spec fails, do not continue — stop and fix the test or the behavior mismatch.
 
 ```ruby
@@ -68,16 +70,21 @@ RSpec.describe "Orders#create current behavior", type: :request do
   end
 end
 ```
+
 Run it: `bundle exec rspec spec/requests/orders_spec.rb` — it must pass on the **current** code.
 
 ### 3. Choose the smallest safe slice
+
 Good first moves include: renaming unclear methods, isolating duplicated logic behind a shared object, or wrapping external integrations before moving call sites. Add narrow seams before deleting old code paths. One boundary at a time — characterization tests first, verification after each step.
 
 ### 4. Execute extraction/refactor (One step at a time)
+
 Extract, move, or rename logic. Stop and simplify if the refactor introduces more indirection than clarity.
 
 #### Minimal Inline Example (Controller orchestration extraction)
+
 **Before:**
+
 ```ruby
 def create
   order = OrderCreator.new(params).call
@@ -85,7 +92,9 @@ def create
   redirect_to order_path(order)
 end
 ```
+
 **After:**
+
 ```ruby
 def create
   order = Orders::CreateOrder.call(params: params)
@@ -103,6 +112,7 @@ Load these files only when their specific content is needed:
 ### 5. Verification Protocol
 
 Run verification after every refactoring step:
+
 1. Run the full test suite (`bin/ci` on Rails 8.1+ apps that have it).
 2. Read the output — check exit code, count failures.
 3. If tests fail: STOP, undo the step, investigate.

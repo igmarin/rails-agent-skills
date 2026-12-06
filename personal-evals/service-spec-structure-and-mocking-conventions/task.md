@@ -9,6 +9,7 @@ The service lives at `app/services/memberships/upgrade_service.rb` and is provid
 ## Output Specification
 
 Produce the following file:
+
 - `spec/services/memberships/upgrade_service_spec.rb` — complete RSpec spec for the service
 
 Do not modify or add any other files.
@@ -18,6 +19,7 @@ Do not modify or add any other files.
 The following file is provided as input. Extract it before beginning.
 
 =============== FILE: app/services/memberships/upgrade_service.rb ===============
+
 # frozen_string_literal: true
 
 module Memberships

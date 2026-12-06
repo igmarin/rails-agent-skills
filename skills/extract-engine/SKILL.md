@@ -13,7 +13,6 @@ metadata:
 
 # Extract Engine
 
-
 Use this skill when the task is to move existing code out of a Rails app and into an engine.
 Prefer incremental extraction over big-bang rewrites. Preserve behavior first, then improve design.
 
@@ -60,10 +59,12 @@ Each slice must have: one coherent responsibility, minimal new public API, passi
 **Examples**
 
 **First slice (move PORO, no host model yet):**
+
 ```bash
 mkdir -p my_engine/app/services/my_engine
 mv app/services/pricing/calculator.rb my_engine/app/services/my_engine/pricing_calculator.rb
 ```
+
 ```ruby
 # Before (in host app): module Pricing; class Calculator
 # After (in engine):
@@ -79,12 +80,15 @@ module MyEngine
   end
 end
 ```
+
 Verify regression coverage still passes before proceeding:
+
 ```bash
 bundle exec rspec spec/services/pricing/ spec/requests/orders/
 ```
 
 **Adapter for host dependency:**
+
 ```ruby
 module MyEngine
   def self.current_user_for(request)

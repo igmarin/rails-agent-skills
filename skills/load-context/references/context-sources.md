@@ -16,11 +16,13 @@ Read   db/schema.rb                    → narrow with Grep by table name
 ```
 
 For large `schema.rb` files, prefer:
+
 ```text
 Grep   "create_table \"<table_name>\"" --glob "db/schema.rb" --context 40
 ```
 
 For routes, prefer:
+
 ```text
 Grep   "resources :<resource>|resource :<resource>|namespace :<ns>" --glob "config/routes.rb" --context 5
 ```

@@ -33,17 +33,22 @@ end
 
 2) Error handling spec
 
+```ruby
+# frozen_string_literal: true
 RSpec.describe Users::SyncService, type: :unit do
   it 'returns error shape when external API fails' do
     allow(ExternalApi).to receive(:push).and_raise(Net::OpenTimeout)
-    result = Users::SyncService.call(user: create(:user))
+    result = described_class.call(user: create(:user))
     expect(result[:success]).to be false
     expect(result[:response][:error]).to match(/timeout/i)
   end
 end
+```
 
 3) Integration-style spec using perform_enqueued_jobs for background jobs
 
+```ruby
+# frozen_string_literal: true
 RSpec.describe 'Sync integration', type: :integration do
   it 'enqueues and performs SyncUserJob' do
     user = create(:user)
@@ -52,3 +57,4 @@ RSpec.describe 'Sync integration', type: :integration do
     # assert side effects
   end
 end
+```

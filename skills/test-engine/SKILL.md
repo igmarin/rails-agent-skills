@@ -12,7 +12,6 @@ metadata:
 
 # Test Engine
 
-
 ## HARD-GATE
 
 ```text
@@ -112,7 +111,7 @@ end
 
 When completing engine test setup, summarise results as:
 
-```
+```text
 Engine Test Report — [Engine Name]
 - Dummy app: [location], boot ✓, migrations ✓
 - Specs: mounting ✓, generators ✓, core (<n> examples, 0 failures)

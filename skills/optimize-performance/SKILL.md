@@ -13,7 +13,6 @@ metadata:
 
 # Optimize Performance
 
-
 Identify and fix performance bottlenecks in Rails applications.
 
 ## Quick Reference
@@ -71,6 +70,7 @@ Language: English unless explicitly requested otherwise.
 ## Extended Resources
 
 **Less-Obvious Optimization**
+
 ```ruby
 # Use counter_cache to avoid COUNT queries in loops
 # In migration: add_column :users, :posts_count, :integer, default: 0
@@ -79,6 +79,7 @@ user.posts_count  # no extra query
 ```
 
 **Regression Spec (Query Count Assertion)**
+
 ```ruby
 RSpec.describe "Post index performance" do
   it "loads posts with authors in a fixed number of queries" do
@@ -90,9 +91,11 @@ RSpec.describe "Post index performance" do
   end
 end
 ```
+
 Use the `db-query-matchers` gem or a custom `make_database_queries` matcher.
 
 Run directly in `rails dbconsole` (PostgreSQL) after applying an index or query change:
+
 ```sql
 EXPLAIN ANALYZE
   SELECT posts.*, users.name
@@ -108,6 +111,7 @@ Load these files only when their specific content is needed:
 - **[references/tools.md](references/tools.md)** — Use when you need detailed Bullet, rack-mini-profiler, or EXPLAIN ANALYZE configuration and installation steps
 
 External references:
+
 - [Active Record Querying](https://guides.rubyonrails.org/active_record_querying.html)
 - [rack-mini-profiler](https://github.com/MiniProfiler/rack-mini-profiler)
 - [Bullet gem](https://github.com/flyerhzm/bullet)

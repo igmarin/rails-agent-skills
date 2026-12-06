@@ -191,6 +191,7 @@ Run the checks before opening a pull request:
 ./scripts/validate-skills.sh          # registry, frontmatter, description length, stale skill names
 ./scripts/validate-evals.sh           # eval scenario metadata
 ruby spec/eval_context_builder_spec.rb
+npx -y markdownlint-cli2@0.24.2 '**/*.md'
 ```
 
 - Start a new skill from [docs/skill-template.md](docs/skill-template.md), register it in `directory.json`, and add it to a group in `skills.sh.json`.

@@ -36,6 +36,7 @@ end
 ```
 
 Notes
+
 - Keep the engine code free of host-specific constants; use a tiny, well-documented configuration seam.
 - Document the expected callable signature for providers (e.g., ->(request) { ... }).
 - Prefer defensive adapters that return nil or raise a clear error if the contract isn't satisfied.

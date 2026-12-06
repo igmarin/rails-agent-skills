@@ -12,7 +12,6 @@ metadata:
 
 # Create Engine Installer
 
-
 ## Validation Workflow (HARD-GATE)
 
 When building or reviewing an install generator, follow these steps in order. **DO NOT ship a generator without completing steps 3 and 4.**
@@ -24,6 +23,7 @@ When building or reviewing an install generator, follow these steps in order. **
 5. **DOCUMENT**: List what was generated vs. what the user must do manually, including required env vars, rollback steps, and any install docs — verified against what the generator actually produces.
 
 Key implementation rules:
+
 - Configure only in initializers (avoid boot-time mutation).
 - Document all required env vars alongside rollback steps.
 - Provide sensible defaults that are easy to edit.

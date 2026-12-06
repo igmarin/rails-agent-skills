@@ -13,7 +13,6 @@ metadata:
 
 # Plan Tests
 
-
 ## Quick Reference
 
 | Change type | First spec | Path | Why |

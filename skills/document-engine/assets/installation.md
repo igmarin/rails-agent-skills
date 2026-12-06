@@ -22,6 +22,7 @@ Install from local path (development):
 3. Mount and run as above
 
 Verification checklist:
+
 - [ ] Engine mounts at the expected path and responds to a simple request
 - [ ] No NameError/LoadError on boot
 - [ ] Initializer file created and contains documented keys

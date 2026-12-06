@@ -18,6 +18,7 @@ RSpec.describe 'LegacyFormatter', type: :model do
 end
 
 Guidelines:
+
 - Keep tests fast (<100ms ideally)
 - Use real fixtures to capture current behavior
 - Label tests clearly with the behavior they protect

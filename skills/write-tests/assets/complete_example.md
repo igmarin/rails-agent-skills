@@ -17,8 +17,10 @@ Use this complete, production-ready example to format your output when asked to 
 
 # Concrete Artifacts
 
-### 1. Spec File
+## 1. Spec File
+
 `# spec/services/invoices/mark_overdue_spec.rb`
+
 ```ruby
 # frozen_string_literal: true
 
@@ -47,8 +49,10 @@ RSpec.describe Invoices::MarkOverdue do
 end
 ```
 
-### 2. Implementation File
+## 2. Implementation File
+
 `# app/services/invoices/mark_overdue.rb`
+
 ```ruby
 # frozen_string_literal: true
 
@@ -72,14 +76,16 @@ end
 
 # TDD Execution Proof
 
-### 1. Observed RED Output
+## 1. Observed RED Output
 
 **Run Command:**
+
 ```bash
 bundle exec rspec spec/services/invoices/mark_overdue_spec.rb
 ```
 
 **Output:**
+
 ```text
 An error occurred while loading ./spec/services/invoices/mark_overdue_spec.rb.
 Failure/Error:
@@ -93,14 +99,16 @@ Finished in 0.00005 seconds (files took 0.12 seconds to load)
 0 examples, 0 failures, 1 error occurred outside of examples
 ```
 
-### 2. Observed GREEN Output
+## 2. Observed GREEN Output
 
 **Run Command:**
+
 ```bash
 bundle exec rspec spec/services/invoices/mark_overdue_spec.rb
 ```
 
 **Output:**
+
 ```text
 ..
 

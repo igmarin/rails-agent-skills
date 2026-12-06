@@ -13,7 +13,6 @@ metadata:
 
 # Version API
 
-
 Implement versioning strategies for Rails APIs.
 
 ## Quick Reference
@@ -45,6 +44,7 @@ ALWAYS version in URL path (/api/v1/) or Accept header, never in body
 
 1. **Choose strategy** — URL path (`/api/v1/`) for public APIs; Accept header for internal/private APIs. See [strategies.md](./references/strategies.md) for header-based versioning details and trade-offs.
 2. **Add route namespace** — Wrap new version resources in a `namespace :v2` block in `config/routes.rb`:
+
    ```ruby
    namespace :v1 do
      resources :users
@@ -54,7 +54,9 @@ ALWAYS version in URL path (/api/v1/) or Accept header, never in body
      resources :users
    end
    ```
+
 3. **Create controllers** — Inherit from the previous version's controller and override only changed actions:
+
    ```ruby
    module V2
      class UsersController < V1::UsersController
@@ -64,8 +66,10 @@ ALWAYS version in URL path (/api/v1/) or Accept header, never in body
      end
    end
    ```
+
    See [EXAMPLES.md](./EXAMPLES.md) for additional inheritance patterns.
 4. **Apply deprecation** — Include `Deprecatable` in old-version controllers to emit `Sunset` and `Deprecation` response headers automatically via a `before_action`:
+
    ```ruby
    module V1
      class UsersController < ApplicationController
@@ -75,6 +79,7 @@ ALWAYS version in URL path (/api/v1/) or Accept header, never in body
      end
    end
    ```
+
 5. **Run compatibility specs** — Execute `bundle exec rspec spec/requests/api/backward_compatibility_spec.rb` to confirm no regressions before merging.
 6. **Update documentation** — Record the sunset date and migration guide for deprecated endpoints. See [workflow.md](./references/workflow.md) for the full deprecation communication workflow.
 

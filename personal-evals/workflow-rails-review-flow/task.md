@@ -9,6 +9,7 @@ Your task is to execute the **Rails Review Flow** to provide a Senior-level code
 ## The Pull Request Content
 
 ### 1. Migration
+
 ```ruby
 class AddIndexToProducts < ActiveRecord::Migration[7.1]
   def change
@@ -18,6 +19,7 @@ end
 ```
 
 ### 2. Controller
+
 ```ruby
 class SearchController < ApplicationController
   def index
@@ -29,6 +31,7 @@ end
 ```
 
 ### 3. Service
+
 ```ruby
 class SearchService
   def self.call(query)
@@ -40,14 +43,15 @@ end
 
 ## Requirements
 
-1.  **Multi-Pass Review**: Perform a systematic review (Security, Performance, Conventions).
-2.  **Severity Classification**: Categorize findings as **Critical**, **Suggestion**, or **Nice-to-have**.
-3.  **Actionable Feedback**: Provide specific code corrections for the findings.
-4.  **Orchestration**: Show the transition through the review phases defined in the workflow.
+1. **Multi-Pass Review**: Perform a systematic review (Security, Performance, Conventions).
+2. **Severity Classification**: Categorize findings as **Critical**, **Suggestion**, or **Nice-to-have**.
+3. **Actionable Feedback**: Provide specific code corrections for the findings.
+4. **Orchestration**: Show the transition through the review phases defined in the workflow.
 
 ## Output Specification
 
 Produce a complete review report with:
+
 - Summary of findings.
 - Detailed comments per file with severity.
 - Recommended fixes.

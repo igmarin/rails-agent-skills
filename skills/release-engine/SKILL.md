@@ -12,7 +12,6 @@ metadata:
 
 # Release Engine
 
-
 Use this skill when the task is to ship a Rails engine as a gem or prepare a new version.
 
 ## Quick Reference
@@ -50,11 +49,13 @@ Load release assets conditionally and say which one informed the output:
 - Read `assets/examples.md` only when the user needs concrete release examples.
 
 **Changelog Guidelines**
+
 - Document user-visible changes, not commits; group by Added/Changed/Fixed/Deprecated.
 - For deprecations, document removal plan and replacement; keep deprecated code for at least one minor cycle.
 - If the engine requires host changes during upgrade, document them explicitly even if the version bump is minor.
 
 **Examples**
+
 ```markdown
 ## [1.2.0] - 2024-03-15
 ### Added

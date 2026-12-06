@@ -13,7 +13,6 @@ metadata:
 
 # Load Context
 
-
 ## HARD-GATE
 
 ```text

@@ -1,5 +1,12 @@
 # Relax table column style and line length for README tables and long descriptions
 MD060: false
 MD013: false
+# Keep a Changelog repeats Added/Changed/Fixed under each release
 MD024:
   siblings_only: true
+# Ordered lists continue across code blocks; autofix would renumber them
+MD029: false
+# Example answers use several H1 sections, bold labels and <placeholder> text on purpose
+MD025: false
+MD036: false
+MD033: false

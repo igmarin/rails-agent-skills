@@ -13,7 +13,6 @@ metadata:
 
 # Apply Stack Conventions
 
-
 ## Quick Reference
 
 | Stack area | Default convention |
@@ -55,6 +54,7 @@ end
 ```
 
 **Run command**
+
 ```bash
 bundle exec rspec spec/models/order_spec.rb
 ```

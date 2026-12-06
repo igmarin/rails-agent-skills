@@ -13,7 +13,6 @@ metadata:
 
 # Generate API Collection
 
-
 **Core principle:** Every API surface (Rails app or engine) has a single API collection file that stays in sync with its endpoints.
 
 ## Rules at a Glance

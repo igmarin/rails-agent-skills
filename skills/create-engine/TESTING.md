@@ -5,6 +5,7 @@ Testing strategies for Rails engines.
 ## Testing Philosophy
 
 Engine testing requires two layers:
+
 1. **Isolated unit tests** — Test individual classes in isolation
 2. **Integration tests through dummy app** — Test the engine mounted in a real Rails app context
 

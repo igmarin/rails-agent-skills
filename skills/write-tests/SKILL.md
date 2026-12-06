@@ -12,7 +12,6 @@ metadata:
 
 # Write Tests
 
-
 Use this skill when the task is to write, review, or clean up RSpec tests.
 
 ## Quick Reference
@@ -47,6 +46,7 @@ When driving new behaviour with RSpec, follow this sequence:
 For output format and RED/GREEN proof requirements, see **[assets/tdd_proof_checklist.md](assets/tdd_proof_checklist.md)**.
 
 ### Service Spec (anchor pattern)
+
 ```ruby
 RSpec.describe Invoices::MarkOverdue do
   describe '.call' do

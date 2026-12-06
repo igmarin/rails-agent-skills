@@ -51,6 +51,7 @@ RAILS_ENV=production rails db:seed
 ```
 
 Production seeds should only contain:
+
 - Essential reference data
 - First admin user (if needed)
 - System configurations

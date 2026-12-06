@@ -13,7 +13,6 @@ metadata:
 
 # Seed Database
 
-
 Manage development and test data effectively.
 
 ## Quick Reference

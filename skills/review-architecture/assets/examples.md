@@ -17,6 +17,7 @@ end
 ```
 
 **Finding:**
+
 - **Severity:** High
 - **Affected file:** `app/controllers/orders_controller.rb` — `#create`
 - **Risk:** Controller runs a multi-step domain workflow. Any step failure leaves partial state; logic is untestable without HTTP. Adding a new caller (background job, API) requires duplicating the workflow.
@@ -43,6 +44,7 @@ end
 ```
 
 **Finding:**
+
 - **Severity:** High
 - **Affected file:** `app/models/concerns/auditable.rb`
 - **Risk:** `after_create` triggers Slack and email — invisible side effects on every save. Any model that includes `Auditable` inherits this blast. Tests require stubbing external services just to save a record.
@@ -55,6 +57,7 @@ end
 A concern that handles auditing AND sends Slack messages AND sends emails is three concerns, not one. Each responsibility should be extractable independently.
 
 **Finding:**
+
 - **Severity:** Medium
 - **Affected file:** `app/models/concerns/auditable.rb`
 - **Risk:** Can't add auditing without also pulling in Slack/email. Reuse is blocked.
@@ -66,7 +69,7 @@ A concern that handles auditing AND sends Slack messages AND sends emails is thr
 
 Every finding must include all four fields:
 
-```
+```text
 **Severity:** High | Medium
 **Affected file:** app/path/to/file.rb — ClassName#method
 **Risk:** what goes wrong if left unaddressed

@@ -8,8 +8,10 @@ Common issues and fixes:
 - For Rails < 6.0, document incompatibilities and recommend upgrading or namespacing as fallback
 
 Practical checks:
+
 - Run `bin/rails runner "puts Object.const_defined?('MyEngine')"` in dummy app
 - Confirm `Zeitwerk::Loader.eager_load_all` doesn't raise during app boot
 
 References:
-- Zeitwerk docs: https://guides.rubyonrails.org/autoloading_and_reloading_constants.html
+
+- Zeitwerk docs: <https://guides.rubyonrails.org/autoloading_and_reloading_constants.html>
