@@ -18,7 +18,7 @@ class PostPolicy < ApplicationPolicy
   end
 
   def destroy?
-    user.present? && user.admin?
+    user.admin?
   end
 
   def create?
