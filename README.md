@@ -15,6 +15,14 @@ This repo holds the Rails-specific skills. It is meant to be installed with two 
 | [ruby-core-skills](https://github.com/igmarin/ruby-core-skills) | Plain-Ruby patterns: service objects, API clients, domain modeling, YARD docs, bug triage, and `code-workflow` for test-first changes, refactors and reviews. |
 | [agnostic-planning-skills](https://github.com/igmarin/agnostic-planning-skills) | `work-router`, which picks the right skill when a request is vague, plus planning skills (PRDs, tickets, estimates). |
 
+```mermaid
+flowchart LR
+  rails["<b>rails-agent-skills</b><br/>Rails features, reviews,<br/>migrations, security, engines"]
+  core["<b>ruby-core-skills</b><br/>Ruby patterns,<br/>code-workflow"]
+  plan["<b>agnostic-planning-skills</b><br/>work-router, planning"]
+  rails -- builds on --> core -- builds on --> plan
+```
+
 The `ruby-rails` profile installs the three together.
 
 ## Install
@@ -31,6 +39,15 @@ bash scripts/setup-profile.sh ruby-rails
 
 Run the same command later to update. The script stops before changing anything if a sibling checkout has uncommitted work.
 
+> **Claude Code users:** the script writes to `~/.agents/skills`, but Claude Code reads `~/.claude/skills`. Use Option 2 with `-a claude-code`, which links the skills for you, or link them yourself after running the script:
+>
+> ```sh
+> mkdir -p ~/.claude/skills
+> for d in ~/.agents/skills/*/; do
+>   n=$(basename "$d"); [ -e ~/.claude/skills/"$n" ] || ln -s "${d%/}" ~/.claude/skills/"$n"
+> done
+> ```
+
 ### Option 2: `npx skills`, without cloning
 
 ```sh
@@ -39,7 +56,7 @@ npx skills add igmarin/ruby-core-skills -g --skill '*' -a claude-code codex -y
 npx skills add igmarin/rails-agent-skills -g --skill '*' -a claude-code codex -y
 ```
 
-- `-a` takes the agents you use, separated by spaces. Run `npx skills list --agent x` to see the valid IDs.
+- `-a` takes the agents you use, separated by spaces. For the full list of IDs, run `npx skills list --agent x`: the error message lists every valid agent.
 - Replace `'*'` with a name, for example `--skill security-check`, to install a single skill.
 - `npx skills update -g` refreshes installed skills but never adds new ones. Run `add` again when a new skill ships.
 
@@ -56,7 +73,21 @@ You don't call skills like commands. Describe the task the way you would to a co
 | "Is this migration safe to run on the production `orders` table?" | `review-migration` |
 | "Check `DocumentsController` for IDOR and mass assignment." | `security-check` |
 | "This import job restarts from zero after every deploy. Fix it." | `implement-background-job` |
-| "I just cloned this app. Get it running." | `setup-environment` |
+| "I just cloned this app. What do I need to run to get it working?" | `setup-environment` (gives you a runbook) |
+
+```mermaid
+flowchart TD
+  ask["Your request"] --> clear{"Is the task clear?"}
+  clear -- yes --> skill["Matching skill loads"]
+  clear -- no --> router["work-router picks a skill"] --> skill
+  skill --> kind{"Changes behavior?"}
+  kind -- yes --> tdd["Failing spec, smallest change, run checks"]
+  kind -- no --> other["Review, audit or runbook"]
+  tdd --> risky{"Production data, auth,<br/>deploy or irreversible?"}
+  other --> risky
+  risky -- yes --> stop["Agent stops and asks you"]
+  risky -- no --> done["Report: files changed, checks run"]
+```
 
 To force a specific skill, name it: "Use `review-migration` on `db/migrate/20261205_add_status_to_orders.rb`." When a request could go several ways, `work-router` picks one.
 
@@ -78,12 +109,22 @@ Start here for everyday work. Each one hands off to a specialist skill when the 
 | `rails-review` | Reviews a diff against its intent. Pulls in security, architecture or migration checks only when the diff touches them. |
 | `rails-maintenance` | Setup, conventions, behavior-preserving refactors and engine upkeep, without forcing TDD where it doesn't apply. |
 
+How `rails-review` pulls in specialists, only when the diff calls for them:
+
+```mermaid
+flowchart LR
+  review["rails-review"] --> cr["code-review<br/>(always)"]
+  review -. "auth, params, uploads, secrets" .-> sc["security-check"]
+  review -. "new services, fat models" .-> ra["review-architecture"]
+  review -. "db/migrate changes" .-> rm["review-migration"]
+```
+
 ### Context and tests
 
 | Skill | What it does |
 |---|---|
 | `load-context` | Reads schema, routes and nearby code before writing anything in an existing app. |
-| `setup-environment` | Gets an app running locally: Ruby version, Docker, env vars, database, test suite, `bin/ci`. |
+| `setup-environment` | Reads the app's config and gives you a step-by-step runbook to run yourself: Ruby version, Docker, env vars, database, test suite, `bin/ci`. The agent never runs the commands or reads your filled-in `.env`. |
 | `plan-tests` | Picks the first failing spec for a change. |
 | `write-tests` | Writes new RSpec specs or cleans up existing ones. |
 | `test-service` | RSpec for service objects under `spec/services/`. |
