@@ -109,6 +109,7 @@ end
 Interruption is only checked at `advance!`, `set!`, `checkpoint!` and between steps, so call one inside long loops. Test resumption with `interrupt_job_during_step` from `ActiveJob::Continuation::TestHelper`.
 
 **Service owns the side effect and state update:**
+
 ```ruby
 module InvoiceReminders
   class Send
