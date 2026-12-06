@@ -39,14 +39,13 @@ bash scripts/setup-profile.sh ruby-rails
 
 Run the same command later to update. The script stops before changing anything if a sibling checkout has uncommitted work.
 
-> **Claude Code users:** the script writes to `~/.agents/skills`, but Claude Code reads `~/.claude/skills`. Use Option 2 with `-a claude-code`, which links the skills for you, or link them yourself after running the script:
+> **Claude Code users:** the script writes to `~/.agents/skills`, but Claude Code reads `~/.claude/skills`. Link the skills from the same checkout:
 >
 > ```sh
-> mkdir -p ~/.claude/skills
-> for d in ~/.agents/skills/*/; do
->   n=$(basename "$d"); [ -e ~/.claude/skills/"$n" ] || ln -s "${d%/}" ~/.claude/skills/"$n"
-> done
+> bash scripts/link-claude-skills.sh
 > ```
+>
+> It never overwrites your own copy of a skill or a working link to somewhere else; it tells you how to switch instead. A broken link (its target is gone) is replaced. Or use Option 2 with `-a claude-code`, which links the skills for you.
 
 ### Option 2: `npx skills`, without cloning
 
