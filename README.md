@@ -45,7 +45,7 @@ Run the same command later to update. The script stops before changing anything 
 > bash scripts/link-claude-skills.sh
 > ```
 >
-> It never overwrites your own copy of a skill or a link to somewhere else; it tells you how to switch instead. Or use Option 2 with `-a claude-code`, which links the skills for you.
+> It never overwrites your own copy of a skill or a working link to somewhere else; it tells you how to switch instead. A broken link (its target is gone) is replaced. Or use Option 2 with `-a claude-code`, which links the skills for you.
 
 ### Option 2: `npx skills`, without cloning
 
