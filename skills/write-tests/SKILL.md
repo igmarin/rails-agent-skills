@@ -30,7 +30,9 @@ Use this skill when the task is to write, review, or clean up RSpec tests.
 
 ```text
 DO NOT write implementation code before a failing test exists.
-Run bundle exec rspec and keep the real failure class and message.
+Run bundle exec rspec and keep the actual failure class and message.
+If execution is blocked, report the blocker and mark the check as unrun.
+Use the Observed label only for output captured from an actual run.
 ```
 
 ## Core Process
@@ -38,7 +40,7 @@ Run bundle exec rspec and keep the real failure class and message.
 When driving new behaviour with RSpec, follow this sequence:
 
 1. **Write the failing spec** — pick the smallest spec type that exercises the intended behaviour (model > service > request > system), as shown in the Spec types row above.
-2. **Run it and confirm the failure message** — show the concrete RED failure class/message. Do not leave this as a placeholder template; do not use illustrative `e.g.` failure examples in the final artifact.
+2. **Run it and confirm the failure message** — record the observed failure class and message that demonstrate the missing behavior. If execution is blocked or the command fails in setup, report that status and stop before implementation.
 3. **Implement the minimum code** to make the spec pass.
 4. **Refactor** — clean up duplication and naming while keeping the suite green.
 5. **Verify** — run the full relevant spec file, then the suite, before committing.
@@ -91,15 +93,15 @@ it 'creates the record' do; end
 
 Load these files only when their specific content is needed:
 
-- **[assets/complete_example.md](assets/complete_example.md)** — A complete, step-by-step example of a high-scoring `answer.md` showing plan, spec, realistic Observed RED/GREEN outputs, and verification tables.
+- **[assets/complete_example.md](assets/complete_example.md)** — An illustrative plan, spec, and verification checklist for a service.
 - **[assets/examples.md](assets/examples.md)** — For code examples of service specs, shared examples, and factory design.
 - **[assets/spec_templates.md](assets/spec_templates.md)** — Standard templates for different types of specs.
-- **[assets/tdd_proof_checklist.md](assets/tdd_proof_checklist.md)** — Use when the task involves new behavior; defines RED/GREEN proof format, output formatting rules, and GREEN progress bar requirements.
-- **[assets/output_checklist.md](assets/output_checklist.md)** — Complete 18-point checklist for RSpec output structure, conventions, and self-auditing; also defines all output style rules (spec structure, file path mirroring, `frozen_string_literal`, `subject(:result)`, and TDD proof format).
+- **[assets/tdd_proof_checklist.md](assets/tdd_proof_checklist.md)** — Use for new behavior to record RED/GREEN evidence and unrun checks.
+- **[assets/output_checklist.md](assets/output_checklist.md)** — Checklist for spec structure, conventions, verification, and self-auditing.
 
 ## Output Style
 
-Follow **[assets/tdd_proof_checklist.md](assets/tdd_proof_checklist.md)** and **[assets/output_checklist.md](assets/output_checklist.md)**. Show real RED/GREEN command output. One behavior per example.
+Follow **[assets/tdd_proof_checklist.md](assets/tdd_proof_checklist.md)** and **[assets/output_checklist.md](assets/output_checklist.md)**. Report actual command results and identify any unrun checks. One behavior per example.
 
 ## Integration
 
