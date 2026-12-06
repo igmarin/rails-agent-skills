@@ -10,7 +10,6 @@ repomix-output.xml
 repomix-output.md
 coverage
 review-result.txt
-rs-guard-metrics.json
 *.gem
 .DS_Store
 personal-evals/

@@ -7,16 +7,12 @@
 # Scripts install binaries, validate the catalog, and run smoke tests.
 /scripts/                      @igmarin
 
-# CI workflows and review prompts drive automated review and binary download.
+# CI workflows and review prompts.
 /.github/                      @igmarin
-
-# Pinned binary checksum — bumping this changes what gets downloaded and executed.
-/bin/rs-guard.manifest         @igmarin
 
 # Registry manifests — skill discovery depends on these.
 /directory.json                @igmarin
 /skills.sh.json                @igmarin
 
-# Security policy and data-flow disclosure.
+# Security policy.
 /SECURITY.md                   @igmarin
-/docs/data-flow.md             @igmarin
