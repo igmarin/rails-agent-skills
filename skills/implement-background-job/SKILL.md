@@ -13,7 +13,6 @@ metadata:
 
 # Implement Background Job
 
-
 Use this skill when the task is to add, configure, or review background jobs in a Rails application.
 
 ## HARD-GATE
@@ -58,6 +57,7 @@ an idempotency check BEFORE the side effect.
 ## Extended Resources
 
 **Rails 8 vs Rails 7**
+
 | Aspect | Rails 7 and earlier | Rails 8 |
 |--------|---------------------|---------|
 | Default | No default; set `queue_adapter` (often Sidekiq) | **Solid Queue** (database-backed) |
@@ -65,9 +65,10 @@ an idempotency check BEFORE the side effect.
 | Recurring | External (cron, sidekiq-cron) | `config/recurring.yml` |
 | Dashboard | Third-party (Sidekiq Web) | **Mission Control Jobs** |
 
-**Examples**
+### Examples
 
 **Thin job with idempotency and retry:**
+
 ```ruby
 class SendInvoiceReminderJob < ApplicationJob
   queue_as :default
@@ -84,6 +85,7 @@ end
 ```
 
 **Resumable batch job (Rails 8.1, `ActiveJob::Continuable`):**
+
 ```ruby
 class BackfillInvoiceTotalsJob < ApplicationJob
   include ActiveJob::Continuable
