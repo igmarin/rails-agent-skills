@@ -40,7 +40,7 @@ RSpec.describe 'POST /orders', type: :request do
       post orders_path, params: { order: { product_id: product.id, quantity: 1 } }, as: :json
 
       aggregate_failures do
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.parsed_body['error']).to eq('Out of stock')
       end
     end

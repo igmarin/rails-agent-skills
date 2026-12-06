@@ -29,14 +29,14 @@ class UsersController < ApplicationController
     if result[:success]
       render json: result[:response], status: :created
     else
-      render json: { errors: result[:response][:error] }, status: :unprocessable_entity
+      render json: { errors: result[:response][:error] }, status: :unprocessable_content
     end
   end
 
   private
 
   def user_params
-    params.require(:user).permit(:name, :email)
+    params.expect(user: [:name, :email])
   end
 end
 ```

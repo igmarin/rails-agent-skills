@@ -128,14 +128,14 @@ class OrdersController < ApplicationController
       redirect_to order_path(result[:order]), notice: 'Order created.'
     else
       @order = result[:order]
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
   private
 
   def order_params
-    params.require(:order).permit(:product_id, :quantity)
+    params.expect(order: [:product_id, :quantity])
   end
 end
 ```

@@ -27,7 +27,7 @@ Full per-area check criteria for use during the 15-step Review Order.
 ## 5. ActiveRecord Models
 - Structure order: extends, includes, constants, attributes, enums, associations, delegations, validations, scopes, callbacks, class methods, instance methods
 - `inverse_of` on bidirectional associations
-- Explicit enum values (`enum status: { active: 0, inactive: 1 }`)
+- Explicit enum values (`enum :status, { active: 0, inactive: 1 }`; the `enum status: {...}` keyword form was removed in Rails 8.0)
 - `validates` not `validates_presence_of`
 - Scopes for reusable queries
 - Limit callbacks — prefer service objects for orchestration

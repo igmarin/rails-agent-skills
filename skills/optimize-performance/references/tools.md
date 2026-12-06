@@ -83,5 +83,5 @@ Query plan analysis.
 
 ```ruby
 # In Rails console
-ActiveRecord::Base.connection.execute("EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'test@example.com'")
+puts User.where(email: 'test@example.com').explain(:analyze)  # PostgreSQL/MySQL, Rails 7.1+
 ```
