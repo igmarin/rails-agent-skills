@@ -143,12 +143,8 @@ end
 # Check query plan in Rails console
 puts User.where(email: 'test@example.com').explain
 
-# Detailed analysis
-result = ActiveRecord::Base.connection.execute(<<-SQL)
-  EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)
-  SELECT * FROM posts WHERE user_id = 1
-SQL
-puts JSON.pretty_generate(JSON.parse(result.first["QUERY PLAN"]))
+# Detailed analysis (PostgreSQL, Rails 7.1+)
+puts Post.where(user_id: 1).explain(:analyze, :buffers)
 ```
 
 ## Bullet Configuration

@@ -219,7 +219,7 @@ class PostsController < ApplicationController
         format.html { redirect_to @post }
       end
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 end

@@ -16,4 +16,4 @@ end
 3) Verify migration namespace
 
 # in host app console
-ActiveRecord::Base.connection.table_exists?('my_engine_users')
+ActiveRecord::Base.with_connection { |conn| conn.table_exists?('my_engine_users') }
