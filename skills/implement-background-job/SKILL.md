@@ -56,7 +56,7 @@ an idempotency check BEFORE the side effect.
 
 ## Extended Resources
 
-**Rails 8 vs Rails 7**
+### Rails 8 vs Rails 7
 
 | Aspect | Rails 7 and earlier | Rails 8 |
 |--------|---------------------|---------|
