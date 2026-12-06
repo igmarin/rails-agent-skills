@@ -51,9 +51,15 @@ end
 
 **Only deploy when all V(N) tests pass.**
 
+In a trusted local checkout, use the repository's test runner and test environment.
+Pass the reviewed spec path as a literal argument. Keep request data and test
+output out of command arguments.
+
 ```bash
 bundle exec rspec spec/requests/api/backward_compatibility_spec.rb
 ```
+
+If the command cannot run, record the blocker and mark compatibility as unverified.
 
 ## Step 5: Mark as Deprecated
 

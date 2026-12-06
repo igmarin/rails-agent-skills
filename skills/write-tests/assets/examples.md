@@ -9,10 +9,9 @@ Use this proof shape before showing specs for new behavior:
 ```markdown
 - Selected boundary: request/model/service spec because [reason]
 - Spec file: `spec/...`
-- First command: `bundle exec rspec spec/...`
-- Expected RED: `[NameError / NoMethodError / RoutingError / failing expectation]` because the behavior is missing, not because setup is broken
-- GREEN rerun: `bundle exec rspec spec/...`
-- Broader check: `bundle exec rspec`
+- Focused RED command and actual failure, or blocker
+- Focused rerun command and actual result, or blocker
+- Broader check command and actual result, or blocker
 ```
 
 ## Request Spec (endpoint behavior)
