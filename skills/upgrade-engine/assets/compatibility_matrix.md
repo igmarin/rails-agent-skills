@@ -12,6 +12,7 @@ Supported matrix (as of Dec 2026; recheck rubyonrails.org/maintenance and ruby-l
 - Ruby: 4.0 current, 3.4 supported, 3.3 security maintenance only, 3.2 and older EOL
 
 Compatibility actions:
+
 - Use feature-detection over version checks where possible (respond_to?, defined?)
 - Avoid private API usage that changed between minor Rails versions
 - Provide polyfills only when necessary and gate them by version checks

@@ -13,7 +13,6 @@ metadata:
 
 # Review Migration
 
-
 Use this skill when schema changes must be safe in real environments.
 
 ## HARD-GATE

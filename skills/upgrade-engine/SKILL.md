@@ -12,7 +12,6 @@ metadata:
 
 # Upgrade Engine
 
-
 **Core principle:** Every claimed Rails/Ruby version must be in the CI matrix. Prefer explicit support targets over accidental compatibility.
 
 ## HARD-GATE
@@ -33,6 +32,7 @@ DO NOT ship compatibility changes without verifying both autoloading and full su
 3. Check initializer behavior across boot and reload — use `config.to_prepare` for reload-sensitive hooks; hooks placed at load time are reload-unsafe in development.
 4. Verify gemspec dependency bounds match tested versions: `spec.add_dependency "rails", ">= 8.0", "< 8.2"` — bounds must reflect what CI actually tests. Unbounded or overclaiming constraints (`>= 5.2` without testing 5.2/6.x) are silent incompatibilities.
 5. Replace `Rails.version` branching with feature detection — version checks are brittle across patch releases:
+
 ```ruby
 # ❌ Bad — brittle, wrong for patch versions
 if Rails.version >= "7.0"
@@ -44,8 +44,10 @@ if ActiveSupport::Cache.respond_to?(:format_version=)
   config.active_support.cache_format_version = 7.0
 end
 ```
+
 6. Check optional integrations (jobs, mailers, assets, routes, install generators, dummy-app mounts) per version. State the check even if an integration is absent.
 7. CI matrix must run against each claimed Rails/Ruby combination:
+
 ```yaml
 strategy:
   matrix:

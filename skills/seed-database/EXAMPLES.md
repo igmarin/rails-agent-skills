@@ -33,7 +33,7 @@ end
 
 ### Structure
 
-```
+```text
 db/
 ├── seeds.rb           # Base seeds (always runs)
 └── seeds/

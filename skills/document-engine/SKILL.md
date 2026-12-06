@@ -12,7 +12,6 @@ metadata:
 
 # Document Engine
 
-
 Use this skill when writing or maintaining documentation for Rails engines.
 
 ## Core Process & Constraints
@@ -77,6 +76,7 @@ See [CHECKLIST.md](./CHECKLIST.md) for the full recommended README shape and doc
 5. Language — Must be in English unless explicitly requested otherwise.
 
 **Common pitfalls to avoid:**
+
 - Duplicate `mount MyEngine::Engine ...` across multiple sections — show it only once in the primary installation/mounting section.
 - Syntax errors in Ruby/Rails code examples — double-check route mounting and authentication blocks (e.g., `authenticate :user, ->(u) { u.admin? } do`).
 

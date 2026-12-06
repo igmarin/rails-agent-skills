@@ -12,7 +12,6 @@ metadata:
 ---
 # Setup Environment
 
-
 ## Roles & Constraints
 
 - **Agent reads:** `.ruby-version`, `.tool-versions`, `Gemfile`, `docker-compose.yml`, `.env.example`, `config/database.yml`; summarises findings; flags mismatches; proposes next command when user shares error output.
@@ -30,39 +29,47 @@ Emits a generic Rails onboarding runbook for the user to run locally. [`referenc
 The agent reads `.ruby-version` / `.tool-versions`, `Gemfile` (Ruby line), `docker-compose.yml` (service list), `.env.example` (required keys). It reports what it finds and notes any mismatch with the installed Ruby version.
 
 **Step 2 — Environment Variables**
+
 ```bash
 cp .env.example .env
 # User edits .env with local values
 ```
 
 **Step 3 — Docker**
+
 ```bash
 docker compose up -d
 docker compose ps           # expect all services healthy
 ```
+
 > If any service is unhealthy, the user shares log output with the agent. The agent proposes the next command; the user decides whether to run it.
 
 **Step 4 — Dependencies**
+
 ```bash
 bundle install
 yarn install                # or npm install; skip if importmaps
 ```
 
 **Step 5 — Database**
+
 ```bash
 rails db:create db:migrate db:seed
 ```
+
 Keep this as one command unless the project requires separate steps; if split,
 explain why.
 > If `db:migrate` fails, the user confirms the DB container is healthy (`docker compose ps`) before retrying.
 
 **Step 6 — Linters**
+
 ```bash
 bundle exec rubocop --init   # only if .rubocop.yml is missing
 bundle exec rubocop
 ```
 
 **Step 7 — IDE (optional)**
+
 ```bash
 code --install-extension Shopify.ruby-lsp
 code --install-extension rubocop.vscode-rubocop

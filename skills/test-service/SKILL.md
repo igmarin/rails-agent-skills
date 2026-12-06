@@ -12,7 +12,6 @@ metadata:
 ---
 # Test Service
 
-
 ## Quick Reference
 
 | Aspect | Rule |
@@ -93,6 +92,7 @@ before { allow(client).to receive(:execute_query).and_return(api_response) }
 ```
 
 **CRITICAL** — Collaborators MUST be stubbed via `instance_double`. Three patterns:
+
 - **Inject dependency:** pass the double in params directly.
 - **Stub `.new`:** `allow(CarrierApi::Client).to receive(:new).and_return(client)` when the service instantiates internally.
 - **Avoid class-level stubs:** do not use `allow(CarrierApi::Client).to receive(:notify)` — always double the instance.

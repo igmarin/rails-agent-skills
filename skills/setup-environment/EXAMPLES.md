@@ -248,7 +248,7 @@ rails db:create
 
 ### Bundle Install Failures
 
-# Note: The commands below use rm -rf for development troubleshooting purposes only
+> **Note:** The commands below use `rm -rf` for development troubleshooting only.
 
 ```bash
 # Clear cache and reinstall

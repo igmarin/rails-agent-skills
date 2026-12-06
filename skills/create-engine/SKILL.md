@@ -12,7 +12,6 @@ metadata:
 
 # Create Engine
 
-
 Use this skill when the task is to create, scaffold, or refactor a Rails engine, Rails plugin, or engine gem.
 
 Keep this skill focused on structure and design. Use adjacent skills for installer details, deep test coverage, release workflow, or documentation work.
@@ -53,11 +52,13 @@ VERIFICATION COMMANDS:
 ## Core Process
 
 1. Identify the engine type before writing code. Scaffold with the correct generator:
+
    ```bash
    rails plugin new my_engine --mountable   # mountable engine
    rails plugin new my_engine --full        # full engine (non-isolated)
    rails plugin new my_engine               # plain Railtie/gem
    ```
+
 2. Define the host-app contract (what the host must provide, what the engine exposes, which extension points are supported). See [reference.md](reference.md) for the full contract template.
 3. Create the minimal engine structure. **Checkpoint:** `bundle exec rake` inside the engine must pass.
 4. Implement features behind the namespace. **Checkpoint:** mount engine in dummy app routes and verify with `bundle exec rails routes`.

@@ -19,15 +19,16 @@ Use this complete, production-ready example to format your output when asked to 
 
 # Stable Behavior & Interface
 
-* **Inputs**: POST requests to `/orders` with parameter structure: `{ order: { product_id: Integer, quantity: Integer } }`.
-* **Outputs**: Order record persisted, database count changed by +1, warehouse email job enqueued, and user redirected to the order page.
-* **Transitional Interface (Shim Decision)**: Since the public HTTP endpoint signature and parameters remain unchanged, **no transitional facade or adapter shim is required**. The controller's public action interface is kept stable throughout.
+- **Inputs**: POST requests to `/orders` with parameter structure: `{ order: { product_id: Integer, quantity: Integer } }`.
+- **Outputs**: Order record persisted, database count changed by +1, warehouse email job enqueued, and user redirected to the order page.
+- **Transitional Interface (Shim Decision)**: Since the public HTTP endpoint signature and parameters remain unchanged, **no transitional facade or adapter shim is required**. The controller's public action interface is kept stable throughout.
 
 ***
 
 # Step 1: Characterization Spec (Before Refactor)
 
 `# spec/requests/orders_spec.rb`
+
 ```ruby
 # frozen_string_literal: true
 
@@ -47,11 +48,13 @@ end
 ```
 
 **Verification Run Command:**
+
 ```bash
 bundle exec rspec spec/requests/orders_spec.rb
 ```
 
 **Observed output**
+
 ```text
 .
 
@@ -64,6 +67,7 @@ Finished in 0.01524 seconds (files took 1.12 seconds to load)
 # Step 2: Implement Extracted Service Object
 
 `# app/services/orders/create_order.rb`
+
 ```ruby
 # frozen_string_literal: true
 
@@ -83,6 +87,7 @@ end
 ```
 
 `# spec/services/orders/create_order_spec.rb`
+
 ```ruby
 # frozen_string_literal: true
 
@@ -101,11 +106,13 @@ end
 ```
 
 **Verification Run Command:**
+
 ```bash
 bundle exec rspec spec/services/orders/create_order_spec.rb
 ```
 
 **Observed output**
+
 ```text
 .
 
@@ -118,6 +125,7 @@ Finished in 0.01021 seconds (files took 1.10 seconds to load)
 # Step 3: Update Controller to Call Service
 
 `# app/controllers/orders_controller.rb`
+
 ```ruby
 # frozen_string_literal: true
 
@@ -141,11 +149,13 @@ end
 ```
 
 **Verification Run Command:**
+
 ```bash
 bundle exec rspec spec/requests/orders_spec.rb
 ```
 
 **Observed output**
+
 ```text
 .
 
@@ -158,11 +168,13 @@ Finished in 0.01633 seconds (files took 1.14 seconds to load)
 # Step 4: Final Suite Run Verification
 
 **Verification Run Command:**
+
 ```bash
 bundle exec rspec
 ```
 
 **Observed output**
+
 ```text
 ....................................
 

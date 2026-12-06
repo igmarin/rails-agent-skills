@@ -14,6 +14,9 @@ Proof example:
 
 1) Request spec template
 
+```ruby
+# frozen_string_literal: true
+
 RSpec.describe "API::V1::Users", type: :request do
   describe 'GET /api/v1/users' do
     it 'returns list of users' do
@@ -28,8 +31,12 @@ RSpec.describe "API::V1::Users", type: :request do
     end
   end
 end
+```
 
-1) Model spec template
+2) Model spec template
+
+```ruby
+# frozen_string_literal: true
 
 RSpec.describe User, type: :model do
   it 'validates presence of email' do
@@ -41,8 +48,12 @@ RSpec.describe User, type: :model do
     end
   end
 end
+```
 
-1) Service spec template
+3) Service spec template
+
+```ruby
+# frozen_string_literal: true
 
 RSpec.describe MyService, type: :unit do
   describe '.call' do
@@ -71,8 +82,9 @@ RSpec.describe MyService, type: :unit do
     end
   end
 end
+```
 
-1) Common matchers & helpers
+4) Common matchers & helpers
 
 - use `perform_enqueued_jobs` for background jobs
 - use `travel_to` for time-dependent tests

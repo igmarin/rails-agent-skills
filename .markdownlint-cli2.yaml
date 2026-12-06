@@ -1,0 +1,4 @@
+# personal-evals/*/task.md embed raw input files; they are not rendered docs
+ignores:
+  - "node_modules/**"
+  - "personal-evals/**"

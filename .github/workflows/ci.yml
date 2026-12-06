@@ -38,3 +38,6 @@ jobs:
 
       - name: Run eval_context_builder specs
         run: ruby spec/eval_context_builder_spec.rb
+
+      - name: Lint Markdown
+        run: npx -y markdownlint-cli2@0.24.2 '**/*.md'

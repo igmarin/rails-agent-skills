@@ -13,7 +13,6 @@ metadata:
 
 # Apply Code Conventions
 
-
 **Style source of truth:** Style and formatting defer to the project's configured linter(s). This skill adds **non-style behavior** and **architecture guidance** only. For Hotwire + Tailwind specifics, see **apply-stack-conventions**.
 
 ## Quick Reference
@@ -50,7 +49,9 @@ When reviewing or refactoring Rails code, follow this sequence. Each step maps t
 ## Sub-Rules
 
 ### Comments and tagged notes
+
 Comment **why**, not **what**. Tags — `TODO:` / `FIXME:` / `HACK:` / `NOTE:` / `OPTIMIZE:` — must carry actionable context (owner, ticket, next step). Naked tags fail review.
+
 ```ruby
 # BAD — naked tag, no context
 # TODO: fix this
@@ -60,6 +61,7 @@ Comment **why**, not **what**. Tags — `TODO:` / `FIXME:` / `HACK:` / `NOTE:` /
 ```
 
 ### Structured Logging
+
 Use the project's installed logger interface. Standard Ruby/Rails loggers accept one message argument; a two-argument structured call requires a verified custom adapter. Log once at the recovery boundary, redact sensitive data, and preserve unexpected exceptions.
 
 ```ruby
@@ -70,6 +72,7 @@ end
 ```
 
 ### Apply by area (path patterns)
+
 | Area | Path pattern | Guidance |
 |------|--------------|----------|
 | **ActiveRecord performance** | `app/models/**/*.rb` | Eager load in loops; prefer `pluck` / `exists?` / `find_each`. |
@@ -79,6 +82,7 @@ end
 | **Background jobs** | `app/jobs/**/*.rb` / `app/workers/**/*.rb` | Idempotency, retries, queue choice, and side-effect boundaries → **implement-background-job**. |
 
 ### RSpec and `let_it_be` (test-prof)
+
 Only recommend `let_it_be` if `test-prof` is already in `Gemfile.lock`. Otherwise default to `let`; reach for `let!` only when lazy evaluation would break the example. Don't introduce `test-prof` unless asked.
 
 ## Extended Resources (Progressive Disclosure)

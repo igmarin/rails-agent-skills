@@ -1,9 +1,11 @@
 # Glossary
 
 ## TDD Gate (Tests Gate Implementation)
+
 The non-negotiable rule that implementation code cannot be written until a test exists, has been run, and has failed for the right reason. This is the foundational discipline of the library.
 
 ## Skill
+
 An atomic unit of agent instructions stored in `SKILL.md` files. There are 38 public skills in this library, categorized by Rails development concern.
 
 ## Persona
@@ -11,4 +13,5 @@ An atomic unit of agent instructions stored in `SKILL.md` files. There are 38 pu
 A high-level orchestrator that chains multiple atomic skills into a complete development loop (e.g., `tdd`, `bug-fix`, `review`). There are 9 personas (`type: persona`) under `skills/<name>/`.
 
 ## Skill Router
+
 A specialized skill (orchestrator) used to determine which atomic skills apply to a given user request.
