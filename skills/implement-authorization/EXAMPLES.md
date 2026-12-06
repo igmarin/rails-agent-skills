@@ -8,8 +8,12 @@ Complete code examples for Pundit and CanCanCan implementations.
 
 ```ruby
 # app/policies/post_policy.rb
+# frozen_string_literal: true
+
 class PostPolicy < ApplicationPolicy
   def update?
+    return false unless user
+
     user.admin? || record.user_id == user.id
   end
 
@@ -20,15 +24,54 @@ class PostPolicy < ApplicationPolicy
   def create?
     user.present?
   end
+
+  class Scope < ApplicationPolicy::Scope
+    def resolve
+      return scope.none unless user
+
+      user.admin? ? scope.all : scope.where(user: user)
+    end
+  end
 end
 ```
 
 ### Controller Integration
 
 ```ruby
+# app/controllers/application_controller.rb
+# frozen_string_literal: true
+
+class ApplicationController < ActionController::Base
+  include Pundit::Authorization
+
+  before_action :authenticate_user! # Devise; the Rails 8 generator uses `include Authentication`
+  # Sign-in/password controllers inherit these: `skip_after_action :verify_authorized` there
+  # (Devise: add `unless: :devise_controller?`)
+  after_action :verify_authorized, except: :index
+  after_action :verify_policy_scoped, only: :index
+
+  # Pundit does not map NotAuthorizedError to a status; without this it is a 500
+  rescue_from Pundit::NotAuthorizedError do
+    head :forbidden
+  end
+
+  private
+
+  # Only with the Rails 8 authentication generator (Current.user, no current_user helper)
+  def pundit_user = Current.user
+end
+```
+
+```ruby
 # app/controllers/posts_controller.rb
+# frozen_string_literal: true
+
 class PostsController < ApplicationController
   before_action :set_post, only: [:update, :destroy]
+
+  def index
+    @posts = policy_scope(Post)
+  end
 
   def update
     authorize @post
@@ -50,6 +93,10 @@ class PostsController < ApplicationController
   def set_post
     @post = Post.find(params[:id])
   end
+
+  def post_params
+    params.expect(post: [:title, :body])
+  end
 end
 ```
 
@@ -59,16 +106,18 @@ end
 
 ```ruby
 # app/models/ability.rb
+# frozen_string_literal: true
+
 class Ability
   include CanCan::Ability
 
   def initialize(user)
-    user ||= User.new # guest user
+    can :read, Post # guests included; never `can :read, :all`
+    return unless user&.persisted?
 
     if user.admin?
       can :manage, :all
     else
-      can :read, :all
       can :update, Post, user_id: user.id
       can :destroy, Post, user_id: user.id
       can :create, Post
@@ -77,10 +126,12 @@ class Ability
 end
 ```
 
-### Controller Integration
+### CanCanCan Controller Integration
 
 ```ruby
 # app/controllers/posts_controller.rb
+# frozen_string_literal: true
+
 class PostsController < ApplicationController
   load_and_authorize_resource
 
@@ -91,6 +142,12 @@ class PostsController < ApplicationController
       render :edit, status: :unprocessable_content
     end
   end
+
+  private
+
+  def post_params
+    params.expect(post: [:title, :body])
+  end
 end
 ```
 
@@ -100,6 +157,8 @@ end
 
 ```ruby
 # spec/policies/post_policy_spec.rb
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe PostPolicy do
@@ -112,7 +171,7 @@ RSpec.describe PostPolicy do
     let(:user) { owner }
 
     it { is_expected.to permit_action(:update) }
-    it { is_expected.to permit_action(:destroy) }
+    it { is_expected.not_to permit_action(:destroy) }
     it { is_expected.to permit_action(:create) }
   end
 
@@ -146,6 +205,8 @@ end
 
 ```ruby
 # spec/requests/posts_spec.rb
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe 'PATCH /posts/:id', type: :request do
@@ -155,13 +216,13 @@ RSpec.describe 'PATCH /posts/:id', type: :request do
   it 'allows the owner to update' do
     sign_in owner
     patch post_path(post), params: { post: { title: 'New Title' } }
-    expect(response).to have_http_status(:ok)
+    expect(response).to redirect_to(post_path(post))
     expect(post.reload.title).to eq('New Title')
   end
 
   it 'denies a guest' do
     patch post_path(post), params: { post: { title: 'New Title' } }
-    expect(response).to have_http_status(:unauthorized)
+    expect(response).to have_http_status(:redirect) # to the sign-in page
   end
 
   it 'denies a different user' do
@@ -173,7 +234,7 @@ RSpec.describe 'PATCH /posts/:id', type: :request do
   it 'allows an admin to update any post' do
     sign_in create(:user, :admin)
     patch post_path(post), params: { post: { title: 'Admin Updated' } }
-    expect(response).to have_http_status(:ok)
+    expect(response).to redirect_to(post_path(post))
   end
 end
 ```
@@ -212,19 +273,21 @@ curl -i -X PATCH http://localhost:3000/posts/admin-only \
 
 ```ruby
 # spec/support/shared_examples/authorization.rb
-RSpec.shared_examples 'requires authentication' do |action|
+# frozen_string_literal: true
+
+RSpec.shared_examples 'requires authentication' do |verb, action|
   it "requires authentication for #{action}" do
-    public_send(action)
-    expect(response).to redirect_to(new_user_session_path)
+    public_send(verb, action)
+    expect(response).to redirect_to(new_user_session_path) # Devise; Rails 8 generator: new_session_path
   end
 end
 
-RSpec.shared_examples 'requires authorization' do |action, resource_owner_method|
+RSpec.shared_examples 'requires authorization' do |verb, action|
   it "requires authorization for #{action}" do
     other_user = create(:user)
     resource = create(described_class.controller_name.singularize, user: other_user)
     sign_in create(:user)
-    public_send(action, params: { id: resource.id })
+    public_send(verb, action, params: { id: resource.id })
     expect(response).to have_http_status(:forbidden)
   end
 end
@@ -234,6 +297,8 @@ end
 
 ```ruby
 # spec/controllers/posts_controller_spec.rb
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe PostsController do

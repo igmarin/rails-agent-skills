@@ -67,12 +67,16 @@ Complete code examples for Turbo and Stimulus implementations.
 
 ```ruby
 # app/models/post.rb
+# frozen_string_literal: true
+
 class Post < ApplicationRecord
-  after_create_commit -> { broadcast_append_to "posts" }
+  after_create_commit -> { broadcast_append_to "posts", target: "posts_list" }
   after_update_commit -> { broadcast_replace_to "posts" }
   after_destroy_commit -> { broadcast_remove_to "posts" }
 end
 ```
+
+The default append target is `model_name.plural` (`"posts"`), so pass `target:` when the container has another id. `"posts"` is one stream shared by every subscriber: use it only for public records. For private data, scope the stream (`broadcast_append_to [account, "posts"]` with `turbo_stream_from @account, "posts"`). Broadcast partials render outside the request, with no `current_user`, so they must not contain per-user content.
 
 ```erb
 <%= turbo_stream_from "posts" %>
@@ -208,7 +212,9 @@ export default class extends Controller {
 ### With Turbo Streams
 
 ```ruby
-# Step 3: Add controller response
+# app/controllers/posts_controller.rb (step 3: add the stream response)
+# frozen_string_literal: true
+
 class PostsController < ApplicationController
   def create
     @post = Post.new(post_params)
@@ -233,6 +239,8 @@ Real-time updates via WebSocket:
 
 ```ruby
 # app/models/post.rb
+# frozen_string_literal: true
+
 class Post < ApplicationRecord
   broadcasts_to ->(post) { [post.board, "posts"] }, inserts_by: :prepend
 end
@@ -240,11 +248,35 @@ end
 
 ### Turbo Stream Morphing
 
-Surgical DOM updates (Turbo 8+):
+Surgical DOM updates (Turbo 8+). There is no `morph` action; pass `method: :morph` to `replace` or `update`:
 
 ```erb
-<%= turbo_stream.morph @post, partial: "posts/post", locals: { post: @post } %>
+<%= turbo_stream.replace @post, method: :morph, partial: "posts/post", locals: { post: @post } %>
 ```
+
+### Page Refresh with Morphing
+
+Turbo 8 can re-fetch the current page and morph the difference instead of sending targeted streams:
+
+```ruby
+# app/models/post.rb
+# frozen_string_literal: true
+
+class Post < ApplicationRecord
+  belongs_to :board
+  broadcasts_refreshes_to :board
+end
+```
+
+`turbo_refreshes_with` writes meta tags with `provide :head`, so the layout must render `yield :head`.
+
+```erb
+<%# app/views/boards/show.html.erb %>
+<% turbo_refreshes_with method: :morph, scroll: :preserve %>
+<%= turbo_stream_from @board %>
+```
+
+Each subscriber re-fetches the page with its own session, so the refresh signal carries no record data.
 
 ### Nested Frames
 

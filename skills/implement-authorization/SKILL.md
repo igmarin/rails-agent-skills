@@ -7,12 +7,11 @@ description: >
   or policy objects. Trigger words: authorization, Pundit, CanCanCan, policy,
   roles, permissions.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   user-invocable: "true"
 ---
 
 # Implement Authorization
-
 
 ## Quick Reference
 
@@ -40,6 +39,8 @@ metadata:
 ```ruby
 class PostPolicy < ApplicationPolicy
   def update?
+    return false unless user
+
     user.admin? || record.user_id == user.id
   end
 end
@@ -52,6 +53,8 @@ class Ability
   include CanCan::Ability
 
   def initialize(user)
+    return unless user
+
     can :update, Post, user_id: user.id
     can :manage, :all if user.admin?
   end
@@ -64,6 +67,7 @@ end
 |-------|-------------|-----|
 | `Pundit::NotDefinedError` | No policy class found for the record | Create `app/policies/model_policy.rb` inheriting from `ApplicationPolicy` |
 | `Pundit::AuthorizationNotPerformedError` | `authorize` not called in a controller action | Add `authorize @record` in the action, or `after_action :verify_authorized` to catch misses |
+| `NameError: undefined local variable or method 'current_user'` | App uses the Rails 8 authentication generator, which provides `Current.user`, not `current_user` | In `ApplicationController`, define `def pundit_user = Current.user` (Pundit) or override `current_ability` to return `Ability.new(Current.user)` (CanCanCan) |
 | `CanCan::AccessDenied` unexpectedly raised | Ability rules not matching the current user/role | Inspect `current_ability.can?(:action, @record)` in the console to debug rule evaluation |
 
 ### Testing
@@ -71,6 +75,8 @@ end
 Cover every role (admin, owner, guest) in both policy specs and request specs.
 
 #### Minimal Pundit policy spec
+
+`permit_action` comes from the `pundit-matchers` gem; Pundit's own `pundit/rspec` provides `permissions :update? do ... permit(user, post)` instead.
 
 ```ruby
 RSpec.describe PostPolicy do

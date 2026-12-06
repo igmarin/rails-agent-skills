@@ -6,6 +6,8 @@ Breaking skill-profile release. See README.md for the migration map.
 
 ## [Unreleased]
 
+- Fix wrong APIs and security gaps in `implement-hotwire`, `implement-graphql`, and `implement-authorization`: `turbo_stream.replace ... method: :morph` (no `morph` action), Turbo 8 page refresh, scoped broadcast streams; graphql-ruby field `authorized?` instead of the non-core `guard`, mutation `ready?` auth check, page-size/token/timeout limits; nil-safe Pundit policies with `Scope`, `Pundit::Authorization` and 403 handling, no guest `can :read, :all`, Rails 8 `Current.user` wiring, and request/shared specs that match the controllers.
+
 - Evaluation bundles include nested references and linked pack documents, reject missing resources and paths outside the pack, and infer `skills/personas` and `skills/workflows` correctly.
 - Restore authorization and TDD report resources; fix relocated core links and default logger arity.
 
