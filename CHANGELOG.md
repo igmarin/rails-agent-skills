@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- `implement-background-job`: Rails 8.1 job continuations (`ActiveJob::Continuable`, `step`, cursor, `interrupt_job_during_step` in tests) and `:polynomially_longer` instead of the removed `:exponentially_longer`. `setup-environment` and `refactor-code` use `bin/ci` when the app has it.
+- `security-check`: runs Brakeman and bundler-audit, covers Rails 8 primitives (`params.expect`, `rate_limit`, the authentication generator) and the Active Storage + libvips advisory.
+- Skill examples use current Rails 8 idioms: `params.expect`, `:unprocessable_content`, `enum :status, {...}`, `with_connection` instead of `ActiveRecord::Base.connection`.
+- `upgrade-engine` and `create-engine` target Rails 8.1 and Ruby 4.0; the CI matrix template runs only `bundle exec rspec`.
+- `validate-skills.sh` fails on removed skill names outside `deprecated_skills`; dangling skill references now point to `code-workflow`.
+- README rewritten for new users, with diagrams; Claude Code users link skills with agnostic-planning-skills' `scripts/link-claude-skills.sh`. Removed the duplicate catalogs (`skills/{api,code-quality,testing}/README.md`, `docs/index.md`).
+- Removed the rs-guard review integration (workflow, pre-commit hook, `.reviewer.toml`, `docs/data-flow.md`) and the invalid `PreCommit` hook entry; `SECURITY.md` states that no automation sends repo content to an LLM provider. GitHub Actions are pinned to commit SHAs and the `GH_PAT` secret is no longer used.
 - Fix wrong APIs and security gaps in `implement-hotwire`, `implement-graphql`, and `implement-authorization`: `turbo_stream.replace ... method: :morph` (no `morph` action), Turbo 8 page refresh, scoped broadcast streams; graphql-ruby field `authorized?` instead of the non-core `guard`, mutation `ready?` auth check, page-size/token/timeout limits; nil-safe Pundit policies with `Scope`, `Pundit::Authorization` and 403 handling, no guest `can :read, :all`, Rails 8 `Current.user` wiring, and request/shared specs that match the controllers.
 
 - Evaluation bundles include nested references and linked pack documents, reject missing resources and paths outside the pack, and infer `skills/personas` and `skills/workflows` correctly.
