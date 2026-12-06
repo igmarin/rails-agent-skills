@@ -249,6 +249,32 @@ else
   fi
 fi
 
+section "Removed ruby-core skill references"
+
+# These ruby-core skills were merged into code-workflow / generate-tdd-tasks, or
+# replaced by work-router (agnostic-planning-skills). Hyphen counts as part of
+# the name so e.g. "foo-review-process" is not a false match for "review-process".
+# directory.json's deprecated_skills keys are allowed (they record the removals);
+# their values are still scanned.
+REMOVED_SKILLS_RE='(^|[^A-Za-z0-9_-])(skill-router|tdd-process|refactor-process|review-process|security-review-process|respond-to-review|test-planning-process)([^A-Za-z0-9_-]|$)'
+removed_hits=""
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  if [ "$f" = "$DIRECTORY_FILE" ]; then
+    hits=$(jq '.deprecated_skills |= [.[]?]' "$f" | grep -nE "$REMOVED_SKILLS_RE" | sed "s|^|$f (filtered):|" || true)
+  else
+    hits=$(grep -nE "$REMOVED_SKILLS_RE" "$f" | sed "s|^|$f:|" || true)
+  fi
+  [ -n "$hits" ] && removed_hits="${removed_hits}${hits}"$'\n'
+done < <(git ls-files '*.md' '*.json' | grep -v '^CHANGELOG\.md$')
+
+if [ -z "$removed_hits" ]; then
+  check_pass "No references to removed ruby-core skill names"
+else
+  check_fail "References to removed ruby-core skill names (use code-workflow, generate-tdd-tasks, or work-router):"
+  printf '%s' "$removed_hits"
+fi
+
 section "Summary"
 echo -e "Passed: ${GREEN}$CHECKS_PASSED${NC}"
 echo -e "Failed: ${RED}$CHECKS_FAILED${NC}"

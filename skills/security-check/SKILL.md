@@ -33,13 +33,14 @@ CREDENTIAL HANDLING (W007 — Insecure Credential Exposure Defense):
 
 | Area | Key Checks |
 |------|------------|
-| Auth | Permissions on every sensitive action |
-| Params | No `permit!`, allowlist only safe attributes |
+| Auth | Permissions on every sensitive action; Rails 8 auth generator / `has_secure_password` over hand-rolled auth; `rate_limit` on login, signup, and reset endpoints |
+| Params | `params.expect` (Rails 8) or `require`/`permit`; no `permit!`, allowlist only safe attributes |
 | Queries | Parameterized — no string interpolation in SQL |
 | Redirects | Constrained to relative paths or allowlist |
 | Output | No `html_safe`/`raw` on user content |
 | Secrets | Encrypted credentials, never in code or logs |
-| Files | Validate filename, content type, destination |
+| Files | Validate filename, content type, destination; treat Active Storage variant processing of untrusted uploads as high risk |
+| Dependencies | `bin/brakeman` and `bundle exec bundler-audit check --update` findings verified against code and live advisories |
 
 ## Core Process
 
@@ -48,6 +49,9 @@ CREDENTIAL HANDLING (W007 — Insecure Credential Exposure Defense):
 ### 0. Inspect the Workspace
 Before writing any findings or analysis, you MUST run search and directory listing tools to find source files in the workspace (e.g. controllers, models, config files). Perform a code-level security review on the actual files found. Only if the workspace is completely empty may you return a checklist and state that no source files were provided.
 
+### 1. Run the Scanners
+When the app is present, run `bin/brakeman` (or `bundle exec brakeman`) and `bundle exec bundler-audit check --update` (Rails 8.1 apps ship `bin/bundler-audit`). Treat results as leads: confirm each in code, and check gem versions against the live advisory database rather than hardcoded patched versions. If a tool is missing, say so instead of guessing. Report confirmed leads inside the matching Review Order section (gem advisories under 4 or 5); never add a standalone scanner section.
+
 ### Review Order
 
 Review in this sequence, and produce output sections in this same order:
@@ -55,7 +59,7 @@ Review in this sequence, and produce output sections in this same order:
 1. Authentication and authorization boundaries.
 2. Parameter handling and sensitive attribute assignment.
 3. Redirects, rendering, and output encoding.
-4. File handling, network calls, and background job inputs.
+4. File handling, network calls, and background job inputs. Active Storage variants run untrusted uploads through libvips/ImageMagick: check the `activestorage` version against current advisories (e.g. CVE-2026-66066; verify at discuss.rubyonrails.org) and restrict accepted content types.
 5. Secrets, logging, and operational exposure.
 6. **Verify each finding:** Confirm it is exploitable with a concrete attack scenario before reporting. Exclude false positives (e.g., `html_safe` on a developer-defined constant, not user input).
 
@@ -77,7 +81,7 @@ Review in this sequence, and produce output sections in this same order:
 - **Unsanitized HTML output** — user-controlled content rendered without sanitization
 - **Plaintext sensitive logging** — PII or credentials in log statements
 - **Hidden security behavior** — auth logic buried in callbacks or jobs without guardrails
-- **Brittle custom auth** — reimplements what framework primitives provide safely
+- **Brittle custom auth** — reimplements what framework primitives (`has_secure_password`, the Rails 8 authentication generator, `rate_limit`) provide safely
 
 ### Examples
 
@@ -102,6 +106,8 @@ params.require(:user).permit!
 
 # Good: explicit allowlist — never include role, admin, or privilege fields
 params.require(:user).permit(:name, :email)
+# Good (Rails 8): also rejects malformed param shapes
+params.expect(user: [:name, :email])
 ```
 
 ## Output Style
@@ -131,4 +137,4 @@ Load these files only when their specific content is needed:
 | **code-review** | For full code review including non-security concerns |
 | **review-architecture** | When security issues stem from architectural problems |
 | **review-migration** | When reviewing migration security (data exposure, constraints) |
-| **security-review-process** *(from ruby-core-skills)* | Process discipline: OWASP checklist, Ruby-level security concerns |
+| **code-workflow** *(Security mode, from ruby-core-skills)* | Ruby-level security review: untrusted input, authorization boundaries |

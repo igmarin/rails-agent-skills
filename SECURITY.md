@@ -30,7 +30,7 @@ Please include:
 
 In scope:
 
-- `hooks/` — SessionStart and pre-commit hooks executed by agent runtimes.
+- `hooks/` — the SessionStart hook executed by agent runtimes and the manually installed git pre-commit hook.
 - `scripts/` — install, smoke, and validation scripts (shell + Ruby).
 - `.github/workflows/` — CI workflows, including the rs-guard PR review pipeline.
 - `bin/rs-guard.manifest` — pinned binary checksum.
@@ -45,7 +45,7 @@ Out of scope (but documented for transparency):
 
 Two surfaces send repository content to third-party LLM providers:
 
-1. **`hooks/pre-commit-rs-guard`** — sends staged diffs to a configured provider (DeepSeek, OpenAI, Kimi, Qwen, or OpenRouter) on every commit when `RS_GUARD_ENABLED=true` and an API key is set. Disabled by default.
+1. **`hooks/pre-commit-rs-guard`** — sends staged diffs to a configured provider (DeepSeek, OpenAI, Kimi, Qwen, or OpenRouter) on every commit once installed as a git pre-commit hook, `RS_GUARD_ENABLED=true` is set, and an API key is present. Not installed or enabled by default.
 2. **`.github/workflows/rs-guard-review.yml`** — sends PR diffs to DeepSeek and posts review comments on the PR.
 
 See [`docs/data-flow.md`](docs/data-flow.md) for the full data flow, provider list, and opt-out instructions.

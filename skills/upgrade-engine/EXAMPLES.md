@@ -4,8 +4,8 @@
 
 ```ruby
 # Good: narrow and tested
-spec.add_dependency "rails", ">= 7.0", "< 8.0"
-spec.required_ruby_version = ">= 3.0"
+spec.add_dependency "rails", ">= 8.0", "< 8.2"
+spec.required_ruby_version = ">= 3.3"
 
 # Bad: claims support without CI evidence
 # spec.add_dependency "rails", ">= 5.2"  # untested on 5.2/6.x
@@ -47,8 +47,8 @@ Hooks registered outside `config.to_prepare` run only once at boot and will not 
 # .github/workflows/ci.yml
 strategy:
   matrix:
-    ruby: ["3.1", "3.2", "3.3"]
-    rails: ["7.0", "7.1", "7.2"]
+    ruby: ["3.3", "3.4", "4.0"]
+    rails: ["8.0", "8.1"]
 steps:
   - name: Set Rails version
     run: bundle config set --local gemfile gemfiles/rails_${{ matrix.rails }}.gemfile
