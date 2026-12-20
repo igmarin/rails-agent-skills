@@ -1,0 +1,47 @@
+name: ocr PR Review
+
+# Reviews every push to a non-draft PR. A new push cancels the review in progress.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  # The summary is an issue comment on the PR; the findings are review comments.
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: ocr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Fork and Dependabot PRs are skipped: GitHub gives them no Actions secrets.
+    # Never switch to pull_request_target: any fork could then spend the API key.
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Stops the pinned CLI from updating itself mid-job (alibaba/open-code-review#703).
+      OCR_NO_UPDATE: '1'
+    steps:
+      # The action does its own full-depth checkout of the PR.
+      - name: Run ocr review
+        uses: alibaba/open-code-review@0ec4f613d66e1d291b7d424f154235bebafc58bb # v1.14.16
+        with:
+          ocr_version: '1.14.16'
+          llm_url: https://api.anthropic.com
+          llm_auth_token: ${{ secrets.OCR_CLAUDE_SVC_TOKEN }}
+          llm_model: claude-sonnet-5-5
+          llm_use_anthropic: 'true'
+          llm_protocol: anthropic
+          # The model's own effort; `effort` below is ocr's review rounds.
+          llm_extra_body: '{"output_config": {"effort": "medium"}}'
+          effort: medium
+          # Do not repeat inline comments already posted on the same lines.
+          incremental: 'true'
+          max_tokens_budget: '500000'
