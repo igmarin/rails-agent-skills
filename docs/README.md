@@ -1,12 +1,10 @@
-# Rails skill docs
+# Maintainer docs
 
-Use the root [README](../README.md) for the pack map and migration guide. This repo owns Rails-specific procedures; Ruby language patterns belong in `ruby-core-skills`. Install both through the `ruby-rails` profile. The workflow skills (`intake`, `heads-down`, `ship-gate`) live in `agnostic-planning-skills`.
+Docs for people who change this pack. To install or use the skills, read the root [README](../README.md).
 
-## Maintainer references
+- [architecture.md](architecture.md): which repo owns a rule, the files that define the pack, and what `validate-skills.sh` enforces.
+- [skill-design-principles.md](skill-design-principles.md): scope, frontmatter and body rules for a skill.
+- [skill-template.md](skill-template.md): copy this to start a new skill.
+- [eval-provenance.md](eval-provenance.md): which eval scenarios may be committed.
 
-- [Architecture](architecture.md): ownership, registries, and loading rules.
-- [Skill design principles](skill-design-principles.md): authoring constraints.
-- [Skill structure](skill-structure.md): what belongs in the prompt vs. optional references.
-- [Skill template](skill-template.md): minimal starting point.
-
-Run `scripts/validate-skills.sh` after changing the registry or skill files. Run `ruby spec/eval_context_builder_spec.rb` after changing the context builder.
+The workflow skills (`intake`, `heads-down`, `ship-gate`) and the profile model are documented in [agnostic-planning-skills](https://github.com/igmarin/agnostic-planning-skills).

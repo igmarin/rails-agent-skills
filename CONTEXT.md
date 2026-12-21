@@ -6,7 +6,7 @@
 
 ## Card
 
-An on-demand skill loaded only when the diff or task touches its area, for example `review-migration` for `db/migrate` changes. This pack has 8 cards plus the baseline.
+An on-demand skill loaded only when the diff or task touches its area, for example `review-migration` for `db/migrate` changes. This pack has 7 cards, plus the baseline and `rails-engine` (see the groups in `skills.sh.json`).
 
 ## Workflow
 
