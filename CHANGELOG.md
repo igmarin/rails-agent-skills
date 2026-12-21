@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Removed
+
+- `tessl_export` from `personal-evals/schema.json` and the three eval `metadata.json` files that still had it. Nothing reads it, and Tessl integration was removed in 9.0.0.
+
 ## [9.0.0] - 2026-12-20
 
 Breaking: the pack drops from 31 skills to 9. The workflow moved to agnostic-planning-skills (`intake`, `heads-down`, `ship-gate`); this pack now supplies one baseline and on-demand cards.

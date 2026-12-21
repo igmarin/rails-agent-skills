@@ -4,9 +4,5 @@
   "target_name": "rails-baseline",
   "context_mode": "skill_bundle_xml",
   "requires_companion_resources": false,
-  "criteria_version": "2.0",
-  "tessl_export": {
-    "supported": false,
-    "reason": "This custom evaluation uses repository-specific XML context and metadata; no Tessl-native export is configured."
-  }
+  "criteria_version": "2.0"
 }

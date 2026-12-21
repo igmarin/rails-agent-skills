@@ -3,7 +3,7 @@
   "title": "Personal Eval Metadata",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "target_type", "target_name", "context_mode", "requires_companion_resources", "tessl_export"],
+  "required": ["id", "target_type", "target_name", "context_mode", "requires_companion_resources"],
   "properties": {
     "id": {
       "type": "string",
@@ -47,19 +47,6 @@
       "enum": ["1.0", "2.0"],
       "default": "2.0",
       "description": "Version of the criteria.json format. 2.0 uses canonical dimensions with per-dimension scoring."
-    },
-    "tessl_export": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["supported", "reason"],
-      "properties": {
-        "supported": {
-          "type": "boolean"
-        },
-        "reason": {
-          "type": "string"
-        }
-      }
     }
   }
 }
