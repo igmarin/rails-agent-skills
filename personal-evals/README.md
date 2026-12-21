@@ -33,7 +33,7 @@ A weighted checklist that evaluates adherence to our **strict conventions** and 
 
 ### 3. `metadata.json` (The Target Contract)
 
-Every scenario must include metadata that follows `personal-evals/schema.json`. Use it to declare the target skill, persona, or workflow, the XML context mode, whether companion resources must be provided separately, and Tessl export support.
+Every scenario must include metadata that follows `personal-evals/schema.json`. Use it to declare the target skill, persona, or workflow, the XML context mode, and whether companion resources must be provided separately.
 
 ```json
 {
@@ -42,10 +42,7 @@ Every scenario must include metadata that follows `personal-evals/schema.json`. 
   "target_name": "rails-baseline",
   "context_mode": "skill_bundle_xml",
   "requires_companion_resources": false,
-  "tessl_export": {
-    "supported": false,
-    "reason": "This custom evaluation uses repository-specific XML context and metadata; no Tessl-native export is configured."
-  }
+  "criteria_version": "2.0"
 }
 ```
 
