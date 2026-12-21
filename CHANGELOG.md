@@ -1,6 +1,39 @@
 # Changelog
 
-## [Unreleased]
+## [9.0.0] - 2026-12-20
+
+Breaking: the pack drops from 31 skills to 9. The workflow moved to agnostic-planning-skills (`intake`, `heads-down`, `ship-gate`); this pack now supplies one baseline and on-demand cards.
+
+### Added
+
+- `rails-baseline`: the one skill that loads with any Rails change or review. Merges the durable rules of load-context, plan-tests, write-tests, test-service, apply-code-conventions, apply-stack-conventions, rails-feature, code-review and review-architecture. Settles their contradictions: one service result contract (ruby-core `create-service-object`: `{ success:, response: }`), one RSpec style (`subject(:result)`, injected `instance_double` collaborators, class-method stubs only for third-party class-method APIs in code you may not change), one severity scale (Critical, High, Medium, Low) with an Always-Critical list, and Rails idioms gated on `Gemfile.lock` versions.
+- `rails-engine`: merges the 8 engine cards into one skill with modes (create, installer, extract, test, document, review, upgrade, release). Keeps the host contract, `isolate_namespace`, dummy-app boot check, idempotent installer with a rerun spec, extraction order, `ActiveSupport.on_load` over require-time patching, README order, gemspec bounds equal to the CI matrix, feature detection, SemVer and CHANGELOG, and explicit user approval before `gem push`.
+
+### Changed
+
+- `security-check` absorbs version-api's rule (never `constantize` request data; map to literal constants) and seed-database's rule (no hardcoded credentials in seeds, factories or examples), plus setup-environment's "never read a filled-in `.env`". Uses the baseline severity scale: `permit!` is now Critical, not Medium.
+- All kept cards: one-sentence "Use when ..." descriptions under 300 characters; removed HARD-GATE blocks, mandatory output templates, `answer.md` and "fails the audit" wording, and "Language: English" lines.
+- `validate-skills.sh` fails on every removed name from this pack and its siblings. `directory.json` `deprecated_skills` records each removed name with its replacement.
+- Evals: `service-spec-structure-and-mocking-conventions` and `time-dependent-specs-and-example-naming` target `rails-baseline`; `skill-rails-engine-author` targets `rails-engine`.
+
+### Removed
+
+| Removed | Use instead |
+|---|---|
+| `rails-feature`, `rails-maintenance`, `refactor-code` | `heads-down` (agnostic-planning-skills) with `rails-baseline` |
+| `rails-review`, `code-review` | `ship-gate` (agnostic-planning-skills) with `rails-baseline` |
+| `load-context`, `plan-tests`, `write-tests`, `test-service`, `apply-code-conventions`, `apply-stack-conventions`, `review-architecture` | `rails-baseline` |
+| `setup-environment` | `rails-baseline` (`bin/ci`) and `security-check` (`.env` rule) |
+| `version-api`, `seed-database` | `security-check` |
+| `create-engine`, `create-engine-installer`, `extract-engine`, `test-engine`, `document-engine`, `review-engine`, `upgrade-engine`, `release-engine` | `rails-engine` |
+| `implement-graphql` | none (graphql-ruby is no longer used) |
+
+- `hooks/` (the SessionStart hook never ran: the pack is not installed as a plugin).
+- Evals `workflow-rails-tdd-loop`, `workflow-rails-review-flow` and `skill-refactor-safely-controller-extraction`: their behavior now lives in agnostic-planning-skills.
+
+## 9.0.0 — earlier unreleased changes
+
+These were under Unreleased before the 9.0.0 restructure and ship with it. Some name skills that 9.0.0 removes.
 
 - `implement-background-job`: Rails 8.1 job continuations (`ActiveJob::Continuable`, `step`, cursor, `interrupt_job_during_step` in tests) and `:polynomially_longer` instead of the removed `:exponentially_longer`. `setup-environment` and `refactor-code` use `bin/ci` when the app has it.
 - `security-check`: runs Brakeman and bundler-audit, covers Rails 8 primitives (`params.expect`, `rate_limit`, the authentication generator) and the Active Storage + libvips advisory.

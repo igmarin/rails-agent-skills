@@ -1,7 +1,7 @@
 {
   "id": "service-spec-structure-and-mocking-conventions",
   "target_type": "skill",
-  "target_name": "test-service",
+  "target_name": "rails-baseline",
   "context_mode": "skill_bundle_xml",
   "requires_companion_resources": false
 }

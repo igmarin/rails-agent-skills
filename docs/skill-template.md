@@ -1,7 +1,7 @@
 ---
 name: skill-name
 type: atomic
-description: Use when [specific task or trigger]. [State the useful outcome.]
+description: Use when [specific task or trigger], so [useful outcome]. One sentence, at most 300 characters.
 ---
 
 # Skill title

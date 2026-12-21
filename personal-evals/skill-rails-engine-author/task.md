@@ -4,7 +4,7 @@
 
 Our company is moving to a multi-app architecture. We need to extract our core authentication and user management logic into a **Mountable Rails Engine** called `AuthCore`. This will allow other internal apps to share the same user model and login logic.
 
-Your task is to scaffold and configure this engine following **Rails Engine Author** best practices.
+Your task is to scaffold and configure this engine following the `rails-engine` skill.
 
 ## Requirements
 

@@ -174,7 +174,7 @@ section "Description size and structure"
 
 # Skills live at skills/<name>/SKILL.md.
 DESC_LIMIT=1024
-DESC_TARGET=600
+DESC_TARGET=300
 BODY_LINE_WARN=500
 
 while IFS= read -r skill_file; do
@@ -249,14 +249,17 @@ else
   fi
 fi
 
-section "Removed ruby-core skill references"
+section "Removed skill references"
 
-# These ruby-core skills were merged into code-workflow / generate-tdd-tasks, or
-# replaced by work-router (agnostic-planning-skills). Hyphen counts as part of
-# the name so e.g. "foo-review-process" is not a false match for "review-process".
-# directory.json's deprecated_skills keys are allowed (they record the removals);
-# their values are still scanned.
-REMOVED_SKILLS_RE='(^|[^A-Za-z0-9_-])(skill-router|tdd-process|refactor-process|review-process|security-review-process|respond-to-review|test-planning-process)([^A-Za-z0-9_-]|$)'
+# Skills removed from this pack and its siblings. The old -> new map lives in
+# directory.json deprecated_skills (keys are allowed; values are still scanned)
+# and in CHANGELOG.md (not scanned). Hyphen counts as part of the name so e.g.
+# "foo-review-process" is not a false match for "review-process".
+REMOVED_RAILS='rails-feature|rails-review|rails-maintenance|load-context|setup-environment|plan-tests|write-tests|test-service|code-review|review-architecture|apply-code-conventions|apply-stack-conventions|refactor-code|implement-graphql|version-api|seed-database|create-engine|create-engine-installer|extract-engine|test-engine|document-engine|review-engine|upgrade-engine|release-engine'
+REMOVED_CORE='code-workflow|generate-tdd-tasks|implement-calculator-pattern|define-domain-language|review-domain-boundaries|triage-bug|write-yard-docs'
+REMOVED_PLANNING='work-router|task-complexity-classifier|create-retrospective|llm-judgment-layer|review-prd|requirements-clarifier|estimate-tasks|create-prd|plan-tickets|prioritize-backlog|identify-risks'
+REMOVED_OLD='skill-router|tdd-process|refactor-process|review-process|security-review-process|respond-to-review|test-planning-process'
+REMOVED_SKILLS_RE="(^|[^A-Za-z0-9_-])(${REMOVED_RAILS}|${REMOVED_CORE}|${REMOVED_PLANNING}|${REMOVED_OLD})([^A-Za-z0-9_-]|\$)"
 removed_hits=""
 while IFS= read -r f; do
   [ -z "$f" ] && continue
@@ -269,9 +272,9 @@ while IFS= read -r f; do
 done < <(git ls-files '*.md' '*.json' | grep -v '^CHANGELOG\.md$')
 
 if [ -z "$removed_hits" ]; then
-  check_pass "No references to removed ruby-core skill names"
+  check_pass "No references to removed skill names"
 else
-  check_fail "References to removed ruby-core skill names (use code-workflow, generate-tdd-tasks, or work-router):"
+  check_fail "References to removed skill names (see directory.json deprecated_skills for the replacement):"
   printf '%s' "$removed_hits"
 fi
 

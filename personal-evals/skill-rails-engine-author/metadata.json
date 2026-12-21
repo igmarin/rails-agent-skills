@@ -1,11 +1,11 @@
 {
   "id": "skill-rails-engine-author",
   "target_type": "skill",
-  "target_name": "create-engine",
+  "target_name": "rails-engine",
   "context_mode": "skill_bundle_xml",
   "requires_companion_resources": true,
   "companion_resources": [
-    "skills/create-engine/reference.md",
-    "skills/create-engine/TESTING.md"
+    "skills/rails-engine/references/scaffold.md",
+    "skills/rails-engine/references/testing.md"
   ]
 }

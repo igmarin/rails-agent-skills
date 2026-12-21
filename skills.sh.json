@@ -3,70 +3,30 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Workflows",
-      "description": "One entry for ordinary Rails feature, review, or maintenance work.",
+      "title": "Baseline",
+      "description": "Loads with any Rails code change or review.",
       "skills": [
-        "rails-feature",
-        "rails-review",
-        "rails-maintenance"
+        "rails-baseline"
       ]
     },
     {
-      "title": "Context and tests",
-      "description": "Project context, setup, and focused test work.",
+      "title": "On-demand cards",
+      "description": "Loaded when the diff or task touches their area.",
       "skills": [
-        "load-context",
-        "setup-environment",
-        "plan-tests",
-        "write-tests",
-        "test-service"
-      ]
-    },
-    {
-      "title": "Web and APIs",
-      "description": "Authorization, GraphQL, Hotwire, and REST API work.",
-      "skills": [
-        "implement-authorization",
-        "implement-graphql",
-        "implement-hotwire",
-        "generate-api-collection",
-        "version-api"
-      ]
-    },
-    {
-      "title": "Operations",
-      "description": "Jobs, data, performance, and security-sensitive operations.",
-      "skills": [
-        "implement-background-job",
-        "seed-database",
-        "optimize-performance",
         "review-migration",
-        "security-check"
+        "security-check",
+        "implement-authorization",
+        "implement-background-job",
+        "implement-hotwire",
+        "optimize-performance",
+        "generate-api-collection"
       ]
     },
     {
       "title": "Engines",
-      "description": "Create, extract, test, document, review, release, and upgrade engines.",
+      "description": "Create, extract, test, document, review, upgrade and release Rails engines.",
       "skills": [
-        "create-engine",
-        "create-engine-installer",
-        "extract-engine",
-        "test-engine",
-        "document-engine",
-        "review-engine",
-        "release-engine",
-        "upgrade-engine"
-      ]
-    },
-    {
-      "title": "Conventions",
-      "description": "Rails and application-specific conventions and architecture.",
-      "skills": [
-        "apply-code-conventions",
-        "apply-stack-conventions",
-        "refactor-code",
-        "review-architecture",
-        "code-review"
+        "rails-engine"
       ]
     }
   ]

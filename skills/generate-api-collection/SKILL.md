@@ -2,12 +2,9 @@
 name: generate-api-collection
 type: atomic
 license: MIT
-description: >
-  Use when creating or updating a REST API collection for Rails endpoints.
-  Do not use for GraphQL. Trigger words: Postman, API collection, endpoint,
-  API route, request collection.
+description: Use when a Rails REST endpoint is added or changed, or when asked for a Postman collection, so the API collection file stays in sync with the routes.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   user-invocable: "true"
 ---
 
@@ -22,23 +19,13 @@ metadata:
 | When | Create or update collection when creating or modifying any REST API endpoint (route + controller action) |
 | Format | Postman Collection JSON v2.1 (`schema` or `info.schema` references v2.1) |
 | Location | One file per app or engine — `docs/api-collections/<app-or-engine-name>.json` or `spec/fixtures/api-collections/`; if a collection folder already exists, update the existing file |
-| Language | All request names, descriptions, and variable names must be in **English** |
 | Variables | Use `{{base_url}}` for the base URL so the collection works across environments |
 | Per request | method, URL, headers, body, **description**, and **test scripts** (e.g. `pm.response.to.have.status(200)`) |
 | Folders | Group related endpoints into folders using nested `item` arrays |
-| Exception | GraphQL endpoints — use **implement-graphql** instead |
 
-## HARD-GATE
+## Rule
 
-```text
-When you create or modify a REST API endpoint (new or changed route and controller action),
-you MUST also create or update the corresponding API collection file so the
-flow can be tested. Do not leave the collection missing or outdated.
-
-Each request MUST include a description and at least one basic test script (e.g. status code check).
-
-EXCEPTION: GraphQL endpoints — use implement-graphql instead.
-```
+When a REST endpoint is added or changed (route plus controller action), update the API collection in the same branch. Each request has a description and at least one test script, such as a status code check.
 
 ## Core Process
 
@@ -98,7 +85,7 @@ Ensure the collection includes the `info` block, folders (nested `item` arrays),
 | Mistake | Reality |
 |---------|----------|
 | Missing Content-Type or body for POST/PUT | Include headers and example body so the request works out of the box |
-| Skipping validation after generation | Run `jq .` or `python -m json.tool` and fix any errors before committing (see HARD-GATE) |
+| Skipping validation after generation | Run `jq .` or `python -m json.tool` and fix any errors before committing |
 
 ## Extended Resources
 
@@ -106,9 +93,4 @@ Load only when a concrete collection example is needed:
 
 - [EXAMPLES.md](./EXAMPLES.md) — Postman v2.1 multi-endpoint collection example.
 
-## Integration
-
-| Skill | When to chain |
-|-------|---------------|
-| **create-engine** | When the engine exposes HTTP endpoints |
-| **version-api** | When a new version requires a collection update |
+An engine with HTTP endpoints keeps its own collection file. A new API version (`/api/v2`) gets its own folder in the collection.

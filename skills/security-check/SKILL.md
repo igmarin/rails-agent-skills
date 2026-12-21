@@ -1,141 +1,59 @@
 ---
 name: security-check
 type: atomic
-license: MIT
-description: >
-  Use when auditing a Rails app for XSS, CSRF, SQLi, IDOR, secrets, or auth
-  bypass. Never print secrets. Trigger words: security, audit, XSS, CSRF,
-  SQL injection, vulnerability.
-metadata:
-  version: 1.0.0
-  user-invocable: "true"
+description: Use when a Rails diff or audit touches authentication, authorization, params, redirects, uploads, secrets, seeds or dynamic constants, to find exploitable XSS, CSRF, SQL injection, IDOR, mass assignment or leaked credentials.
 ---
 
 # Security Check
 
-## HARD-GATE: Credential Handling
+Report exploitable issues, not style. Treat every request value, header, path segment, job argument and uploaded file as hostile.
+
+## Secrets
+
+- Never print a secret, token, API key, password or cookie value. Report the file:line and the credential type only, for example `config/initializers/foo.rb:12 — API key in plain text`.
+- Never read a filled-in `.env`; read `.env.example` instead.
+- No hardcoded credentials in code, seeds, factories or examples. Use `Rails.application.credentials` in production and `ENV.fetch('DEFAULT_SEED_PASSWORD', SecureRandom.hex(16))` for dev and test data.
+- Never copy production data into seeds or fixtures.
+
+## Scanners
+
+Run `bin/brakeman` (or `bundle exec brakeman`) and `bundle exec bundler-audit check --update` when the app has them. Treat each result as a lead: confirm it in the code before reporting. Check gem versions against the live advisory database, not a version written in this card. If a tool is missing, say so.
+
+## What to check
+
+| Area | Rule |
+|---|---|
+| Authentication | Use `has_secure_password` or the Rails 8 authentication generator over hand-rolled auth; `rate_limit` on login, signup and password reset. |
+| Authorization | Every action that reads or writes a record checks the current user's right to it; scope finds (`current_user.orders.find(id)`), never a bare `Order.find(params[:id])`. Load `implement-authorization` for policy work. |
+| Params | `params.expect` (Rails 8) or `require`/`permit` with an explicit allowlist. Never `permit!`. Never permit `role`, `admin` or other privilege fields from user input. |
+| SQL | Bind parameters or hash conditions. No string interpolation into `where`, `order`, `pluck` or raw SQL. |
+| Dynamic constants | Never `constantize`, `safe_constantize`, `send` or `public_send` on request data. Map input to literal constants with a fixed hash (`{ 'v1' => V1::Serializer }.fetch(version)`) and reject unknown values before dispatch. |
+| Redirects | Relative paths or an allowlist; never `redirect_to params[:return_to]`. |
+| Output | No `html_safe` or `raw` on user content; sanitize rich text. |
+| CSRF | `protect_from_forgery` active for session-authenticated controllers; API-only controllers use token auth instead. |
+| Files | Validate content type, size and destination; never trust the client filename. Active Storage variants run uploads through libvips or ImageMagick: check `activestorage` against current advisories and restrict accepted types. |
+| Outbound calls | URLs built from user input need an allowlist (SSRF). |
+| Jobs | Job arguments are an entry point: validate them like controller params. |
+| Logs | `filter_parameters` covers passwords, tokens and PII; no secrets in log lines. |
+
+## Severity
+
+Use the scale from `rails-baseline`.
+
+- Critical: missing or bypassable authorization on sensitive data, any injection (SQL, shell, YAML, `constantize` on input), `permit!` or privilege fields in a permit list, `html_safe` on user content, a committed secret, an open redirect or SSRF.
+- High: weak upload validation, PII or credentials in logs, CSRF disabled on a session controller, missing `rate_limit` on auth endpoints, hand-rolled auth where a framework primitive exists.
+- Medium: defense-in-depth gaps with no direct exploit path.
+
+Before reporting, confirm each finding has a concrete path: input, where it reaches, impact. Drop false positives such as `html_safe` on a developer-defined constant.
+
+## Finding format
 
 ```text
-CREDENTIAL HANDLING (W007 — Insecure Credential Exposure Defense):
-- NEVER reproduce credentials, tokens, API keys, passwords, or secrets verbatim
-  in output — flag by file path and line number only.
-- When a finding involves secrets in code or logs, report:
-    Affected file: app/config/initializers/foo.rb:12
-    Finding: API key present in plain text — move to Rails credentials or ENV
-  Do NOT quote the secret value itself.
-- Exploitability Verification sub-sections MUST use generic placeholder values
-  (e.g. "<REDACTED>", "<TOKEN>") — never the actual credential.
-- If a file scan returns a secret value, stop — report its location, not its content.
+Critical — app/controllers/documents_controller.rb:42
+Path: params[:id] → Document.find → any user's document is returned (IDOR)
+Fix: current_user.documents.find(params[:id])
 ```
 
-## Quick Reference
+Use placeholders such as `<TOKEN>` in any example payload; never the real value.
 
-| Area | Key Checks |
-|------|------------|
-| Auth | Permissions on every sensitive action; Rails 8 auth generator / `has_secure_password` over hand-rolled auth; `rate_limit` on login, signup, and reset endpoints |
-| Params | `params.expect` (Rails 8) or `require`/`permit`; no `permit!`, allowlist only safe attributes |
-| Queries | Parameterized — no string interpolation in SQL |
-| Redirects | Constrained to relative paths or allowlist |
-| Output | No `html_safe`/`raw` on user content |
-| Secrets | Encrypted credentials, never in code or logs |
-| Files | Validate filename, content type, destination; treat Active Storage variant processing of untrusted uploads as high risk |
-| Dependencies | `bin/brakeman` and `bundle exec bundler-audit check --update` findings verified against code and live advisories |
-
-## Core Process
-
-**Core principle:** Prioritize exploitable issues over style. Treat all untrusted input as potentially abused.
-
-### 0. Inspect the Workspace
-
-Before writing any findings or analysis, you MUST run search and directory listing tools to find source files in the workspace (e.g. controllers, models, config files). Perform a code-level security review on the actual files found. Only if the workspace is completely empty may you return a checklist and state that no source files were provided.
-
-### 1. Run the Scanners
-
-When the app is present, run `bin/brakeman` (or `bundle exec brakeman`) and `bundle exec bundler-audit check --update` (Rails 8.1 apps ship `bin/bundler-audit`). Treat results as leads: confirm each in code, and check gem versions against the live advisory database rather than hardcoded patched versions. If a tool is missing, say so instead of guessing. Report confirmed leads inside the matching Review Order section (gem advisories under 4 or 5); never add a standalone scanner section.
-
-### Review Order
-
-Review in this sequence, and produce output sections in this same order:
-
-1. Authentication and authorization boundaries.
-2. Parameter handling and sensitive attribute assignment.
-3. Redirects, rendering, and output encoding.
-4. File handling, network calls, and background job inputs. Active Storage variants run untrusted uploads through libvips/ImageMagick: check the `activestorage` version against current advisories (e.g. CVE-2026-66066; verify at discuss.rubyonrails.org) and restrict accepted content types.
-5. Secrets, logging, and operational exposure.
-6. **Verify each finding:** Confirm it is exploitable with a concrete attack scenario before reporting. Exclude false positives (e.g., `html_safe` on a developer-defined constant, not user input).
-
-> **Validation gate:** The first output section must always be "Authentication & Authorization". If no auth/authz issue exists, open with "Authentication & Authorization: no issues found" before any other category.
-
-### Severity Levels
-
-#### High
-
-- **Missing/bypassable authorization** — unprotected sensitive actions
-- **Injection** — SQL, shell, YAML, or constantization via user input
-- **Unsafe redirects / SSRF** — outbound requests or redirects driven by user-controlled values
-- **Blind file upload trust** — filename, content type, or destination unvalidated
-- **Secrets in code/logs** — tokens or credentials committed or printed
-
-#### Medium
-
-- **Weak parameter filtering** — `permit!` or unscoped mass assignment
-- **Unsanitized HTML output** — user-controlled content rendered without sanitization
-- **Plaintext sensitive logging** — PII or credentials in log statements
-- **Hidden security behavior** — auth logic buried in callbacks or jobs without guardrails
-- **Brittle custom auth** — reimplements what framework primitives (`has_secure_password`, the Rails 8 authentication generator, `rate_limit`) provide safely
-
-### Examples
-
-**High-severity (unscoped redirect):**
-
-```ruby
-# Bad: user-controlled redirect — open redirect / phishing risk
-redirect_to params[:return_to]
-
-# Good: relative path only
-redirect_to root_path
-# Good: allowlist
-SAFE_PATHS = %w[/dashboard /settings].freeze
-redirect_to(SAFE_PATHS.include?(params[:return_to]) ? params[:return_to] : root_path)
-```
-
-**Medium-severity (mass assignment):**
-
-```ruby
-# Bad: privilege escalation risk
-params.require(:user).permit!
-
-# Good: explicit allowlist — never include role, admin, or privilege fields
-params.require(:user).permit(:name, :email)
-# Good (Rails 8): also rejects malformed param shapes
-params.expect(user: [:name, :email])
-```
-
-## Output Style
-
-When asked to perform a security audit, your output MUST include:
-
-1. **Section order** — One section per review area in the exact sequence specified; write "No issues found" for empty sections and note what evidence would be needed to verify that category
-2. **Finding details** — Each finding carries:
-   - **Severity:** **High** or **Medium** (not "Critical")
-   - **Attack path:** input → reach → impact
-   - **Affected file:** path + line, e.g. `app/controllers/documents_controller.rb:42`
-   - **Mitigation:** smallest credible fix
-   - **Hypothetical Exploitability Verification** sub-section: concrete example vulnerability and exploit request/payload proving exploitability. This sub-section belongs inside Verification Steps & Quality Gates, never as a top-level section.
-3. **No Implied Paths** — When no source code is analyzed, use generic placeholders like `SRC_DIR/` or `HYPOTHETICAL_DIR/hypothetical_controller.rb`
-4. **Language** — Must be in English unless explicitly requested otherwise
-
-## Extended Resources (Progressive Disclosure)
-
-Load these files only when their specific content is needed:
-
-- **[PITFALLS.md](PITFALLS.md)** — Use when you need detailed examples of common security pitfalls and false positives to avoid
-
-## Integration
-
-| Skill | When to chain |
-|-------|---------------|
-| **code-review** | For full code review including non-security concerns |
-| **review-architecture** | When security issues stem from architectural problems |
-| **review-migration** | When reviewing migration security (data exposure, constraints) |
-| **code-workflow** *(Security mode, from ruby-core-skills)* | Ruby-level security review: untrusted input, authorization boundaries |
+Common false beliefs: [PITFALLS.md](PITFALLS.md).

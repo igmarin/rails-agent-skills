@@ -2,11 +2,9 @@
 name: implement-hotwire
 type: atomic
 license: MIT
-description: >
-  Use when adding Turbo Frames, Turbo Streams, or Stimulus controllers.
-  Trigger words: Hotwire, Turbo, Stimulus, frames, streams.
+description: Use when adding or changing Turbo Frames, Turbo Streams, broadcasts, morphing page refreshes or Stimulus controllers in a Rails view.
 metadata:
-  version: 1.0.1
+  version: 1.1.0
   user-invocable: "true"
 ---
 
@@ -23,13 +21,11 @@ Build modern Rails frontends with Hotwire using progressive enhancement.
 | Client-only behavior beyond Turbo | Stimulus controller |
 | Full page navigation | Normal Rails navigation, not a frame |
 
-## HARD-GATE
+## Rules
 
-```text
-ALWAYS start with HTML-only, enhance with Hotwire progressively
-NEVER use Turbo Frames for full page navigation
-ALWAYS test without JavaScript first
-```
+- Build the plain HTML version first, then enhance with Hotwire.
+- Never use a Turbo Frame for full page navigation.
+- The feature must still work with JavaScript off.
 
 ## Core Process
 
@@ -69,28 +65,15 @@ export default class extends Controller {
 
 Save as `app/javascript/controllers/greet_controller.js`. With importmap (the Rails 8 default), `controllers/index.js` calls `eagerLoadControllersFrom("controllers", application)`, so no manual registration is needed. With jsbundling, run `bin/rails stimulus:manifest:update` to regenerate `index.js`.
 
-## Output Style
+## Contracts to keep consistent
 
-When implementing Hotwire, your output MUST include:
+Frame ids, stream targets, and Stimulus controller, target, value and action names must match between the view, the controller response and the spec. Name them once and reuse them. Broadcasts of private data use a scoped stream.
 
-1. **Progressive baseline** — how the feature works with plain HTML before enhancement.
-2. **Chosen primitive** — Turbo Frame, Turbo Stream, Stimulus, or combination, and why.
-3. **DOM contract** — frame IDs, stream targets, Stimulus controller names, targets, values, and actions.
-4. **Server contract** — controller response formats, broadcast triggers, partial names, and ActionCable channel/log checks when used.
-5. **Verification** — degraded-mode checklist from Core Process step 5, plus system/browser checks for frame, stream, or Stimulus behavior.
-6. **Language** — English unless explicitly requested otherwise.
-
-## Extended Resources (Progressive Disclosure)
+## Extended Resources
 
 Load these files only when their specific content is needed:
 
 - **[EXAMPLES.md](EXAMPLES.md)** — Use when you need full worked examples of Turbo Frames, Streams, and Stimulus patterns
 - **[references/workflow.md](references/workflow.md)** — Use when you need the step-by-step Hotwire implementation workflow and decision tree
 
-## Integration
-
-| Skill | When to chain |
-|-------|---------------|
-| **write-tests** | For system specs and failing interaction coverage |
-| **apply-stack-conventions** | For Rails + Hotwire + Tailwind stack alignment |
-| **code-review** | After the UI behavior and degraded mode are verified |
+System specs and stack conventions (Tailwind, partials): `rails-baseline`.

@@ -1,11 +1,10 @@
 {
   "id": "time-dependent-specs-and-example-naming",
   "target_type": "skill",
-  "target_name": "write-tests",
+  "target_name": "rails-baseline",
   "context_mode": "skill_bundle_xml",
   "requires_companion_resources": true,
   "companion_resources": [
-    "skills/write-tests/assets/tdd_proof_checklist.md",
-    "skills/write-tests/assets/output_checklist.md"
+    "skills/rails-baseline/references/specs.md"
   ]
 }
