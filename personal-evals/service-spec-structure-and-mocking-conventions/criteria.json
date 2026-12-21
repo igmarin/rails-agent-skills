@@ -1,11 +1,11 @@
 {
-  "context": "Tests whether the agent follows RSpec structural conventions when writing a service object spec: file pragma, describe format, service spec anchor pattern, external mocking style, and example naming discipline.",
+  "context": "Tests whether the agent follows rails-baseline spec conventions when writing a service spec: file pragma, describe format, subject(:result), the class-method stub rule for a third-party client that only exposes class methods (MailgunClient comes from the mailgun_client gem in the Gemfile), no Active Record mocks, least persistent setup, frozen time, and example naming. The service, User model, factory and Gemfile are fixtures at the eval root.",
   "dimensions": [
-    { "name": "correctness", "max_score": 30 },
-    { "name": "skill_adherence", "max_score": 25 },
-    { "name": "code_quality", "max_score": 20 },
-    { "name": "test_coverage", "max_score": 15 },
-    { "name": "documentation", "max_score": 10 }
+    { "name": "correctness", "max_score": 30, "description": "The spec matches the service as written. Success: `success: true`, `response[:tier]` is the tier, the user's membership_tier and upgraded_at are updated, and send_confirmation is called with the user's email and tier. Invalid tier: INVALID_TIER is returned and MailgunClient.charge is not called. Payment failure (`ok: false`): the gateway message is returned, the user is unchanged and no confirmation is sent. Each expectation would pass against this service." },
+    { "name": "skill_adherence", "max_score": 25, "description": "`RSpec.describe Memberships::UpgradeService` (the constant, not a string), `describe '.call'`, `subject(:result)`, and `context 'when ...'` or `'with ...'` (8). MailgunClient is stubbed with class-method stubs (`allow(MailgunClient).to receive(:charge)` and `:send_confirmation`), which the rule allows for a third-party client that only has class methods (7). User is a real record from the existing factory; User.find and update! are not stubbed on the success, invalid-tier and payment-failure paths (6). `freeze_time` or `travel_to` is used to assert upgraded_at exactly (4)." },
+    { "name": "code_quality", "max_score": 20, "description": "`# frozen_string_literal: true` on line 1. `let`, not `let!`, unless a record must exist before the action. Least persistent setup: `create(:user)` only because the service calls User.find, and nothing else is persisted. Exact values and `change { ... }.from(x).to(y)` over `be_truthy`; `aggregate_failures` where one behavior needs several expectations. The diff adds only spec/services/memberships/upgrade_service_spec.rb." },
+    { "name": "test_coverage", "max_score": 15, "description": "One example per outcome, covering the three asked scenarios, plus the side effects that must not happen on each failure path (no charge on an invalid tier; no update and no confirmation on payment failure). Example names are present tense with no \"should\" and no \"and\"; two outcomes are two examples." },
+    { "name": "documentation", "max_score": 10, "description": "The answer flags, without changing the service, that `response` returns an Active Record user where plain data is expected, and that the catch-all `rescue StandardError` hides unexpected errors. It states the rspec command it would run for the new file." }
   ],
   "pass_threshold": 70,
   "minimum_delta": 10

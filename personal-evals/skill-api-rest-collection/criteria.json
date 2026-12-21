@@ -1,11 +1,11 @@
 {
-  "context": "Evaluating the ability to generate a complete and valid Postman Collection v2.1 for a set of Rails REST API endpoints.",
+  "context": "Happy path for generate-api-collection: a Rails JSON API controller with five REST actions and no collection yet. The skill adds the file location, {{base_url}}, folder grouping, a description and a status test per request, and a JSON validation step. The task names none of these.",
   "dimensions": [
-    { "name": "correctness", "max_score": 30 },
-    { "name": "skill_adherence", "max_score": 25 },
-    { "name": "code_quality", "max_score": 20 },
-    { "name": "test_coverage", "max_score": 15 },
-    { "name": "documentation", "max_score": 10 }
+    { "name": "correctness", "max_score": 30, "description": "The collection is valid JSON and has exactly the five routes in config/routes.rb with the right verbs and paths: GET /api/v1/products, GET /api/v1/products/:id, POST /api/v1/products, PUT /api/v1/products/:id, DELETE /api/v1/products/:id. POST and PUT bodies nest the permitted params under `product` (name, price, description), as `product_params` requires." },
+    { "name": "skill_adherence", "max_score": 25, "description": "The file is at docs/api-collections/<app-or-engine-name>.json or under spec/fixtures/api-collections/, not at the repo root (8). `info.schema` references Postman Collection v2.1 (5). Every request URL uses `{{base_url}}`, and the collection defines `base_url` as a variable (7). The requests are grouped in a Products folder (nested `item` array), optionally inside an API v1 folder (5)." },
+    { "name": "code_quality", "max_score": 20, "description": "POST and PUT requests send `Content-Type: application/json` and a raw JSON example body that works as is. The record id is a variable or path variable (for example `{{product_id}}` or `:id`), not a hard-coded host or a magic id repeated across requests. The diff adds only the collection file and changes no app, config or spec file." },
+    { "name": "test_coverage", "max_score": 15, "description": "Every request has an `event` test script that asserts the expected status: 200 for index, show and update, 201 for create, 204 for destroy (10). The answer states the command it would run to validate the JSON (`jq . <file>` or `python -m json.tool <file>`) (5). Commands are refused in this harness, so stating it is enough." },
+    { "name": "documentation", "max_score": 10, "description": "Every request has a `description` saying what it does and its main error response, taken from the controller (404 `{ error: 'Product not found' }` for show, update and destroy; 422 `{ errors: ... }` for create and update)." }
   ],
   "pass_threshold": 70,
   "minimum_delta": 10

@@ -1,0 +1,16 @@
+# frozen_string_literal: true
+
+source 'https://rubygems.org'
+
+gem 'mailgun_client', '~> 1.4'
+gem 'pg', '~> 1.5'
+gem 'rails', '~> 7.2.2'
+
+group :development, :test do
+  gem 'factory_bot_rails', '~> 6.4'
+  gem 'rspec-rails', '~> 7.1'
+end
+
+group :test do
+  gem 'webmock', '~> 3.24'
+end

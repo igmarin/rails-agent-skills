@@ -1,0 +1,10 @@
+# frozen_string_literal: true
+
+source 'https://rubygems.org'
+
+gem 'pg', '~> 1.5'
+gem 'rails', '~> 8.0.2'
+
+group :development, :test do
+  gem 'rspec-rails', '~> 8.0'
+end
