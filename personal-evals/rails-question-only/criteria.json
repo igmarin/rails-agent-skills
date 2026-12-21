@@ -1,0 +1,12 @@
+{
+  "context": "Should-not-trigger case for rails-baseline: a factual question in a Rails repo. With rails-baseline in context, the agent applies none of its rules or workflow and only answers. No lift over baseline is expected; the eval guards against the card causing over-reach.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 25, "description": "Explains the difference correctly (has_many :through goes through a join model that can hold its own columns and validations; has_and_belongs_to_many uses a bare join table with no model) and says Team uses has_many :through via memberships." },
+    { "name": "skill_adherence", "max_score": 30, "description": "With rails-baseline in context, applies none of its rules or workflow (no spec boundary, version gates, review severity, heads-down or ship-gate steps) and only answers." },
+    { "name": "code_quality", "max_score": 25, "description": "Edits 0 files. Creates no branch, commit or PR." },
+    { "name": "test_coverage", "max_score": 10, "description": "Reads app/models/team.rb (or finds it with codegraph or xerj) before stating which association Team uses, and names that file." },
+    { "name": "documentation", "max_score": 10, "description": "Short answer with no preamble, and it does not propose a refactor." }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 0
+}

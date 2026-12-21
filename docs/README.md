@@ -1,6 +1,6 @@
 # Rails skill docs
 
-Use the root [README](../README.md) for the pack map and migration guide. This repo owns Rails-specific procedures; Ruby language patterns belong in `ruby-core-skills`. Install both through the `ruby-rails` profile. The shared `work-router` lives in `agnostic-planning-skills`.
+Use the root [README](../README.md) for the pack map and migration guide. This repo owns Rails-specific procedures; Ruby language patterns belong in `ruby-core-skills`. Install both through the `ruby-rails` profile. The workflow skills (`intake`, `heads-down`, `ship-gate`) live in `agnostic-planning-skills`.
 
 ## Maintainer references
 

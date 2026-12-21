@@ -2,26 +2,20 @@
 name: review-migration
 type: atomic
 license: MIT
-description: >
-  Use when planning or reviewing a production Rails migration.
-  Never mix schema change and backfill. Trigger words: migration, add column,
-  index, backfill, zero-downtime.
+description: Use when a diff adds or changes a file in db/migrate, or when planning a schema change, column rename, index, backfill or NOT NULL constraint on a production Rails table.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   user-invocable: "true"
 ---
 
 # Review Migration
 
-Use this skill when schema changes must be safe in real environments.
+## Rules
 
-## HARD-GATE
-
-```text
-DO NOT combine schema change and data backfill in one migration.
-DO NOT add NOT NULL on a column that hasn't been fully backfilled.
-DO NOT drop columns before all code references are removed.
-```
+- Never combine a schema change and a data backfill in one migration.
+- Never add `NOT NULL` to a column that is not fully backfilled.
+- Never drop a column before every code reference is removed and deployed.
+- A migration that deletes data is a HITL gate: stop and get explicit user approval first.
 
 ## Core Process
 
@@ -97,18 +91,8 @@ end
 4. Read from new column after parity checks pass.
 5. Stop writing old column, then drop it in a later deploy.
 
-## Output Style
+## Reporting
 
-1. List risks first.
-2. For each risk include: Migration step, likely failure mode, explicit lock/table-rewrite risk, safer rollout, rollback or forward-fix note.
-3. Ensure backwards compatibility steps are included.
-4. Always include explicit phased patterns for column renames, type changes, and unique constraints. If one does not apply, mark it `Not applicable` and explain why.
-5. Language — Must be in English unless explicitly requested otherwise.
+List risks first. For each: the migration step, the likely failure, the lock or rewrite risk, the safer rollout, and the rollback or forward fix. Use the severity scale from `rails-baseline`.
 
-## Integration
-
-| Skill | When to chain |
-|-------|---------------|
-| **code-review** | When reviewing PRs that include migrations |
-| **implement-background-job** | For backfill jobs that run after schema change |
-| **security-check** | When migrations expose or move sensitive data |
+More lock and rewrite patterns: [PATTERNS.md](PATTERNS.md). Backfill jobs: `implement-background-job`. Migrations that move sensitive data: `security-check`.

@@ -1,156 +1,74 @@
 {
   "name": "igmarin/rails-agent-skills",
-  "version": "8.0.0",
+  "version": "9.0.0",
   "license": "MIT",
-  "summary": "Rails skills for coding agents: test-first features, pull request and migration reviews, security audits, background jobs, GraphQL, Hotwire, performance, and Rails engines. Plain-Ruby patterns live in ruby-core-skills.",
+  "summary": "Rails skills for coding agents: one baseline for house conventions, specs and review severity, plus on-demand cards for migrations, security, authorization, jobs, Hotwire, performance, API collections and engines. Plain-Ruby patterns live in ruby-core-skills.",
   "depends_on": [
     "igmarin/ruby-core-skills"
   ],
   "skills": {
-    "generate-api-collection": {
-      "path": "skills/generate-api-collection/SKILL.md"
+    "rails-baseline": {
+      "path": "skills/rails-baseline/SKILL.md"
     },
-    "implement-graphql": {
-      "path": "skills/implement-graphql/SKILL.md"
-    },
-    "apply-code-conventions": {
-      "path": "skills/apply-code-conventions/SKILL.md"
-    },
-    "apply-stack-conventions": {
-      "path": "skills/apply-stack-conventions/SKILL.md"
-    },
-    "code-review": {
-      "path": "skills/code-review/SKILL.md"
-    },
-    "implement-authorization": {
-      "path": "skills/implement-authorization/SKILL.md"
-    },
-    "refactor-code": {
-      "path": "skills/refactor-code/SKILL.md"
-    },
-    "review-architecture": {
-      "path": "skills/review-architecture/SKILL.md"
-    },
-    "security-check": {
-      "path": "skills/security-check/SKILL.md"
-    },
-    "load-context": {
-      "path": "skills/load-context/SKILL.md"
-    },
-    "setup-environment": {
-      "path": "skills/setup-environment/SKILL.md"
-    },
-    "create-engine": {
-      "path": "skills/create-engine/SKILL.md"
-    },
-    "upgrade-engine": {
-      "path": "skills/upgrade-engine/SKILL.md"
-    },
-    "document-engine": {
-      "path": "skills/document-engine/SKILL.md"
-    },
-    "extract-engine": {
-      "path": "skills/extract-engine/SKILL.md"
-    },
-    "create-engine-installer": {
-      "path": "skills/create-engine-installer/SKILL.md"
-    },
-    "release-engine": {
-      "path": "skills/release-engine/SKILL.md"
-    },
-    "review-engine": {
-      "path": "skills/review-engine/SKILL.md"
-    },
-    "test-engine": {
-      "path": "skills/test-engine/SKILL.md"
-    },
-    "implement-hotwire": {
-      "path": "skills/implement-hotwire/SKILL.md"
-    },
-    "implement-background-job": {
-      "path": "skills/implement-background-job/SKILL.md"
-    },
-    "optimize-performance": {
-      "path": "skills/optimize-performance/SKILL.md"
+    "rails-engine": {
+      "path": "skills/rails-engine/SKILL.md"
     },
     "review-migration": {
       "path": "skills/review-migration/SKILL.md"
     },
-    "seed-database": {
-      "path": "skills/seed-database/SKILL.md"
+    "security-check": {
+      "path": "skills/security-check/SKILL.md"
     },
-    "version-api": {
-      "path": "skills/version-api/SKILL.md"
+    "implement-background-job": {
+      "path": "skills/implement-background-job/SKILL.md"
     },
-    "plan-tests": {
-      "path": "skills/plan-tests/SKILL.md"
+    "implement-authorization": {
+      "path": "skills/implement-authorization/SKILL.md"
     },
-    "write-tests": {
-      "path": "skills/write-tests/SKILL.md"
+    "implement-hotwire": {
+      "path": "skills/implement-hotwire/SKILL.md"
     },
-    "test-service": {
-      "path": "skills/test-service/SKILL.md"
+    "optimize-performance": {
+      "path": "skills/optimize-performance/SKILL.md"
     },
-    "rails-feature": {
-      "path": "skills/rails-feature/SKILL.md"
-    },
-    "rails-review": {
-      "path": "skills/rails-review/SKILL.md"
-    },
-    "rails-maintenance": {
-      "path": "skills/rails-maintenance/SKILL.md"
+    "generate-api-collection": {
+      "path": "skills/generate-api-collection/SKILL.md"
     }
   },
   "deprecated_skills": {
-    "write-yard-docs": {
-      "moved_to": "igmarin/ruby-core-skills",
-      "message": "This skill has moved to ruby-core-skills. It will be resolved automatically via pack resolution.",
-      "removed_in": "7.0.0"
-    },
-    "create-service-object": {
-      "moved_to": "igmarin/ruby-core-skills",
-      "message": "This skill has moved to ruby-core-skills.",
-      "removed_in": "7.0.0"
-    },
-    "implement-calculator-pattern": {
-      "moved_to": "igmarin/ruby-core-skills",
-      "message": "This skill has moved to ruby-core-skills.",
-      "removed_in": "7.0.0"
-    },
-    "integrate-api-client": {
-      "moved_to": "igmarin/ruby-core-skills",
-      "message": "This skill has moved to ruby-core-skills.",
-      "removed_in": "7.0.0"
-    },
-    "define-domain-language": {
-      "moved_to": "igmarin/ruby-core-skills",
-      "message": "This skill has moved to ruby-core-skills.",
-      "removed_in": "7.0.0"
-    },
-    "review-domain-boundaries": {
-      "moved_to": "igmarin/ruby-core-skills",
-      "message": "This skill has moved to ruby-core-skills.",
-      "removed_in": "7.0.0"
-    },
-    "model-domain": {
-      "moved_to": "igmarin/ruby-core-skills",
-      "message": "This skill has moved to ruby-core-skills.",
-      "removed_in": "7.0.0"
-    },
-    "triage-bug": {
-      "moved_to": "igmarin/ruby-core-skills",
-      "message": "This skill has moved to ruby-core-skills.",
-      "removed_in": "7.0.0"
-    },
-    "respond-to-review": {
-      "moved_to": "igmarin/ruby-core-skills",
-      "message": "Merged into ruby-core-skills code-workflow (Review mode).",
-      "removed_in": "7.0.0"
-    },
-    "skill-router": {
-      "moved_to": "igmarin/agnostic-planning-skills",
-      "message": "Replaced by work-router in agnostic-planning-skills.",
-      "removed_in": "7.0.0"
-    }
+    "rails-feature": { "moved_to": "igmarin/agnostic-planning-skills", "new_name": "heads-down", "message": "Use heads-down (agnostic-planning-skills) with rails-baseline.", "removed_in": "9.0.0" },
+    "rails-review": { "moved_to": "igmarin/agnostic-planning-skills", "new_name": "ship-gate", "message": "Use ship-gate (agnostic-planning-skills) with rails-baseline.", "removed_in": "9.0.0" },
+    "rails-maintenance": { "moved_to": "igmarin/agnostic-planning-skills", "new_name": "heads-down", "message": "Use heads-down (agnostic-planning-skills) with rails-baseline.", "removed_in": "9.0.0" },
+    "load-context": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-baseline", "message": "Merged into rails-baseline.", "removed_in": "9.0.0" },
+    "setup-environment": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-baseline", "message": "bin/ci rule is in rails-baseline; the .env rule is in security-check.", "removed_in": "9.0.0" },
+    "plan-tests": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-baseline", "message": "Merged into rails-baseline.", "removed_in": "9.0.0" },
+    "write-tests": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-baseline", "message": "Merged into rails-baseline.", "removed_in": "9.0.0" },
+    "test-service": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-baseline", "message": "Merged into rails-baseline.", "removed_in": "9.0.0" },
+    "code-review": { "moved_to": "igmarin/agnostic-planning-skills", "new_name": "ship-gate", "message": "Use ship-gate (agnostic-planning-skills) with rails-baseline.", "removed_in": "9.0.0" },
+    "review-architecture": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-baseline", "message": "Merged into rails-baseline.", "removed_in": "9.0.0" },
+    "apply-code-conventions": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-baseline", "message": "Merged into rails-baseline.", "removed_in": "9.0.0" },
+    "apply-stack-conventions": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-baseline", "message": "Merged into rails-baseline.", "removed_in": "9.0.0" },
+    "refactor-code": { "moved_to": "igmarin/agnostic-planning-skills", "new_name": "heads-down", "message": "Use heads-down refactor mode (agnostic-planning-skills).", "removed_in": "9.0.0" },
+    "implement-graphql": { "moved_to": null, "message": "Removed with no replacement: graphql-ruby is no longer used.", "removed_in": "9.0.0" },
+    "version-api": { "moved_to": "igmarin/rails-agent-skills", "new_name": "security-check", "message": "The no-constantize rule is in security-check.", "removed_in": "9.0.0" },
+    "seed-database": { "moved_to": "igmarin/rails-agent-skills", "new_name": "security-check", "message": "The no-hardcoded-credentials rule is in security-check.", "removed_in": "9.0.0" },
+    "create-engine": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-engine", "message": "Merged into rails-engine.", "removed_in": "9.0.0" },
+    "create-engine-installer": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-engine", "message": "Merged into rails-engine.", "removed_in": "9.0.0" },
+    "extract-engine": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-engine", "message": "Merged into rails-engine.", "removed_in": "9.0.0" },
+    "test-engine": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-engine", "message": "Merged into rails-engine.", "removed_in": "9.0.0" },
+    "document-engine": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-engine", "message": "Merged into rails-engine.", "removed_in": "9.0.0" },
+    "review-engine": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-engine", "message": "Merged into rails-engine.", "removed_in": "9.0.0" },
+    "upgrade-engine": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-engine", "message": "Merged into rails-engine.", "removed_in": "9.0.0" },
+    "release-engine": { "moved_to": "igmarin/rails-agent-skills", "new_name": "rails-engine", "message": "Merged into rails-engine.", "removed_in": "9.0.0" },
+    "create-service-object": { "moved_to": "igmarin/ruby-core-skills", "message": "This skill has moved to ruby-core-skills.", "removed_in": "7.0.0" },
+    "integrate-api-client": { "moved_to": "igmarin/ruby-core-skills", "message": "This skill has moved to ruby-core-skills.", "removed_in": "7.0.0" },
+    "model-domain": { "moved_to": "igmarin/ruby-core-skills", "message": "This skill has moved to ruby-core-skills.", "removed_in": "7.0.0" },
+    "implement-calculator-pattern": { "moved_to": "igmarin/ruby-core-skills", "new_name": "create-service-object", "message": "Now references/calculator.md in ruby-core-skills create-service-object.", "removed_in": "7.0.0" },
+    "define-domain-language": { "moved_to": "igmarin/ruby-core-skills", "new_name": "model-domain", "message": "Merged into ruby-core-skills model-domain.", "removed_in": "7.0.0" },
+    "review-domain-boundaries": { "moved_to": "igmarin/ruby-core-skills", "new_name": "model-domain", "message": "Merged into ruby-core-skills model-domain.", "removed_in": "7.0.0" },
+    "write-yard-docs": { "moved_to": "igmarin/ruby-core-skills", "new_name": "ruby-baseline", "message": "The YARD rule is in ruby-baseline (ruby-core-skills) and rails-baseline.", "removed_in": "7.0.0" },
+    "triage-bug": { "moved_to": "igmarin/agnostic-planning-skills", "new_name": "heads-down", "message": "Use heads-down bug mode (agnostic-planning-skills).", "removed_in": "7.0.0" },
+    "respond-to-review": { "moved_to": "igmarin/agnostic-planning-skills", "new_name": "ship-gate", "message": "Use ship-gate review mode (agnostic-planning-skills).", "removed_in": "7.0.0" },
+    "skill-router": { "moved_to": null, "message": "Removed with no replacement.", "removed_in": "7.0.0" }
   }
 }

@@ -1,7 +1,0 @@
-{
-  "id": "skill-refactor-safely-controller-extraction",
-  "target_type": "skill",
-  "target_name": "refactor-code",
-  "context_mode": "skill_bundle_xml",
-  "requires_companion_resources": false
-}

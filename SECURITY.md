@@ -2,12 +2,12 @@
 
 ## Supported Versions
 
-The `rails-agent-skills` catalog is a knowledge registry (Markdown skills, YAML frontmatter, shell hooks, and Ruby utility scripts). It ships no runtime service. Security fixes are applied only to the latest minor line.
+The `rails-agent-skills` catalog is a knowledge registry (Markdown skills, YAML frontmatter, and shell and Ruby utility scripts). It ships no runtime service. Security fixes are applied only to the latest minor line.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 7.0.x   | :white_check_mark: |
-| < 7.0   | :x:                |
+| 9.0.x   | :white_check_mark: |
+| < 9.0   | :x:                |
 
 Version is sourced from `directory.json` at the repository root.
 
@@ -20,7 +20,7 @@ Report security issues **privately** — do not open a public issue.
 
 Please include:
 
-- Affected file(s) and line numbers (e.g. `hooks/session-start:12`).
+- Affected file(s) and line numbers (e.g. `scripts/validate-skills.sh:12`).
 - A concrete reproduction or attack scenario.
 - Affected version (from `directory.json`).
 
@@ -30,7 +30,6 @@ Please include:
 
 In scope:
 
-- `hooks/` — the SessionStart hook executed by agent runtimes.
 - `scripts/` — validation scripts (shell + Ruby).
 - `.github/workflows/` — CI workflows.
 - `directory.json`, `skills.sh.json` — registry integrity.
@@ -41,7 +40,12 @@ Out of scope (but documented for transparency):
 
 ## Data Flow Disclosure
 
-No automation in this repository currently sends repository content to a third-party LLM provider. Any AI review integration added later must be documented here before it is enabled.
+Two review tools send a diff of this repository to Anthropic's API (Claude) through `ocr` (open-code-review):
+
+- `.github/workflows/ocr-review.yml` runs on non-draft pull requests from this repository. Fork and Dependabot pull requests are skipped.
+- `scripts/ocr-review.sh` runs locally with the maintainer's own key (`OCR_CLAUDE_SVC_TOKEN`).
+
+Document any other AI integration here before enabling it.
 
 ## Credential Handling
 

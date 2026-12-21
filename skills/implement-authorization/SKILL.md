@@ -2,12 +2,9 @@
 name: implement-authorization
 type: atomic
 license: MIT
-description: >
-  Use when adding or reviewing Rails authorization with Pundit, CanCanCan,
-  or policy objects. Trigger words: authorization, Pundit, CanCanCan, policy,
-  roles, permissions.
+description: Use when adding or reviewing Rails authorization with Pundit, CanCanCan or plain policy objects, including roles, permissions, policy scopes and denied-access handling.
 metadata:
-  version: 1.0.1
+  version: 1.1.0
   user-invocable: "true"
 ---
 
@@ -28,7 +25,7 @@ metadata:
 2. **Generate base only when needed** — run the gem's installer (`rails g pundit:install` or `rails g cancan:ability`) only when no supported framework is present and the project permits the generator; otherwise proceed with the detected framework without invoking generators
 3. **Define policies/abilities** — create policy classes (Pundit) or populate the Ability class (CanCanCan); always use policy objects, never inline authorization logic in controllers
 4. **Authorize in controllers** — call `authorize @record` (Pundit) or `authorize! :action, @record` (CanCanCan) in each action
-5. **Verify authorization** — attempt an unauthorized action in the browser or console and confirm it raises `Pundit::NotAuthorizedError` or `CanCan::AccessDenied` as expected; use persisted records (e.g., `User.create!`) not unsaved ones
+5. **Verify authorization** — a spec attempts an unauthorized action and asserts `Pundit::NotAuthorizedError`, `CanCan::AccessDenied` or the app's denied response
 6. **Scope queries** — use `policy_scope(Model)` or `accessible_by(current_ability)` for index actions
 7. **Test all roles** — write policy specs and request specs covering admin, owner, and guest; check specific permissions, never presence checks alone
 
@@ -102,26 +99,13 @@ RSpec.describe PostPolicy do
 end
 ```
 
-## Output Style
+## Evidence
 
-When implementing or reviewing authorization, the output `answer.md` must include:
+Prove the denied path, not only the allowed one: a request spec per role that asserts the denied status (403, or the app's redirect) and that no other user's data appears. Use persisted records in policy specs that hit the database.
 
-1. **Manual Denied-Action Verification** — a dedicated section with actual Rails console output, or an explicit unrun status showing the authorization exception raised when an unauthorized action is attempted. Always use persisted records (`User.create!`, `Post.create!`), never unsaved ones.
-2. **HTTP and Policy Verification** — concrete `curl` requests or controller test commands with expected HTTP response codes (e.g. `403 Forbidden` or `302 Found`) when access is denied.
-3. **Language** — English unless explicitly requested otherwise.
+## Extended Resources
 
-See **[references/output-style.md](references/output-style.md)** for full formatting examples including Pundit and CanCanCan console output templates.
+Load only when needed:
 
-## Integration
-
-| Skill | When to chain |
-|-------|---------------|
-| **write-tests** | When implementing authorization tests. |
-
-## Extended Resources (Progressive Disclosure)
-
-Load these files only when their specific content is needed:
-
-- **[EXAMPLES.md](EXAMPLES.md)** — Use when you need complete Pundit or CanCanCan implementation examples beyond the inline samples
-- **[references/workflow.md](references/workflow.md)** — Use when you need the step-by-step authorization implementation workflow diagram
-- **[references/output-style.md](references/output-style.md)** — Use when you need full formatting templates for console verification output
+- **[EXAMPLES.md](EXAMPLES.md)** — complete Pundit or CanCanCan examples beyond the inline samples
+- **[references/workflow.md](references/workflow.md)** — step-by-step implementation flow

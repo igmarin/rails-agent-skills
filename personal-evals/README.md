@@ -4,7 +4,7 @@ This directory contains open example evaluation scenarios for measuring the effe
 
 These scenarios are the source of truth for the custom evaluator. The XML context builder includes only the target `SKILL.md`; it does not follow links or load sibling files or assets. Add any scenario-specific input to `task.md` or provide it separately to the evaluator.
 
-Scenarios that target skills in `ruby-core-skills` (`create-service-object`, `model-domain`, `triage-bug`) live in that repo's `personal-evals/`.
+Scenarios that target skills in `ruby-core-skills` (`create-service-object`, `model-domain`) live in that repo's `personal-evals/`.
 
 The root `evals/` directory is reserved for generated Tessl staging output. Do not commit files under root `evals/`; generating that directory changes what Tessl runs for this repository.
 
@@ -37,9 +37,9 @@ Every scenario must include metadata that follows `personal-evals/schema.json`. 
 
 ```json
 {
-  "id": "workflow-rails-tdd-loop",
-  "target_type": "workflow",
-  "target_name": "rails-feature",
+  "id": "time-dependent-specs-and-example-naming",
+  "target_type": "skill",
+  "target_name": "rails-baseline",
   "context_mode": "skill_bundle_xml",
   "requires_companion_resources": false,
   "tessl_export": {
@@ -61,8 +61,8 @@ The builder emits the target `SKILL.md` as the primary XML document. It does not
 Generate a bundle for inspection:
 
 ```bash
-ruby scripts/eval_context_builder.rb skills/create-engine
-ruby scripts/eval_context_builder.rb skills/rails-feature --target-type workflow
+ruby scripts/eval_context_builder.rb skills/rails-engine
+ruby scripts/eval_context_builder.rb skills/rails-baseline
 ```
 
 ## Best Practices

@@ -174,7 +174,7 @@ section "Description size and structure"
 
 # Skills live at skills/<name>/SKILL.md.
 DESC_LIMIT=1024
-DESC_TARGET=600
+DESC_TARGET=300
 BODY_LINE_WARN=500
 
 while IFS= read -r skill_file; do
@@ -249,29 +249,40 @@ else
   fi
 fi
 
-section "Removed ruby-core skill references"
+section "Removed skill references"
 
-# These ruby-core skills were merged into code-workflow / generate-tdd-tasks, or
-# replaced by work-router (agnostic-planning-skills). Hyphen counts as part of
-# the name so e.g. "foo-review-process" is not a false match for "review-process".
-# directory.json's deprecated_skills keys are allowed (they record the removals);
-# their values are still scanned.
-REMOVED_SKILLS_RE='(^|[^A-Za-z0-9_-])(skill-router|tdd-process|refactor-process|review-process|security-review-process|respond-to-review|test-planning-process)([^A-Za-z0-9_-]|$)'
+# Skills removed from this pack and its siblings. The old -> new map lives in
+# directory.json deprecated_skills (keys are allowed; values are still scanned)
+# and in CHANGELOG.md (not scanned). Hyphen counts as part of the name so e.g.
+# "foo-review-process" is not a false match for "review-process".
+# Removed names = deprecated_skills keys, minus keys still live under the same
+# name in ruby-core-skills, plus sibling-pack removals that are not keys here.
+LIVE_ELSEWHERE='create-service-object|integrate-api-client|model-domain'
+REMOVED_SIBLING='code-workflow generate-tdd-tasks work-router task-complexity-classifier create-retrospective llm-judgment-layer review-prd requirements-clarifier estimate-tasks create-prd plan-tickets prioritize-backlog identify-risks tdd-process refactor-process review-process security-review-process test-planning-process'
+DEPRECATED_KEYS=$(jq -r '.deprecated_skills | keys[]' "$DIRECTORY_FILE")
+[ -n "$DEPRECATED_KEYS" ] || { echo "directory.json deprecated_skills has no keys" >&2; exit 1; }
+REMOVED_NAMES=$({ echo "$DEPRECATED_KEYS" | grep -vxE "$LIVE_ELSEWHERE"; printf '%s\n' $REMOVED_SIBLING; } | sort -u | paste -sd '|' -)
+REMOVED_SKILLS_RE="(^|[^A-Za-z0-9_-])(${REMOVED_NAMES})([^A-Za-z0-9_-]|\$)"
+# Blank out mentions of `/code-review`, Claude Code's built-in command (not our
+# removed skill). Only that name: a stale "/rails-review" must still fail. Paths
+# (skills/code-review), backticked and bare names are still flagged; backtick-only
+# would miss prose. Plain [ \t] instead of [[:space:]] for older mawk on CI.
+SLASH_CMD_RE="(^|[ \t\`(])/code-review([^A-Za-z0-9_-]|\$)"
 removed_hits=""
 while IFS= read -r f; do
   [ -z "$f" ] && continue
   if [ "$f" = "$DIRECTORY_FILE" ]; then
-    hits=$(jq '.deprecated_skills |= [.[]?]' "$f" | grep -nE "$REMOVED_SKILLS_RE" | sed "s|^|$f (filtered):|" || true)
+    hits=$(jq '.deprecated_skills |= [.[]?]' "$f" | awk -v s="$SLASH_CMD_RE" '{gsub(s, " "); print}' | grep -nE "$REMOVED_SKILLS_RE" | sed "s|^|$f (filtered):|" || true)
   else
-    hits=$(grep -nE "$REMOVED_SKILLS_RE" "$f" | sed "s|^|$f:|" || true)
+    hits=$(awk -v s="$SLASH_CMD_RE" '{gsub(s, " "); print}' "$f" | grep -nE "$REMOVED_SKILLS_RE" | sed "s|^|$f:|" || true)
   fi
   [ -n "$hits" ] && removed_hits="${removed_hits}${hits}"$'\n'
 done < <(git ls-files '*.md' '*.json' | grep -v '^CHANGELOG\.md$')
 
 if [ -z "$removed_hits" ]; then
-  check_pass "No references to removed ruby-core skill names"
+  check_pass "No references to removed skill names"
 else
-  check_fail "References to removed ruby-core skill names (use code-workflow, generate-tdd-tasks, or work-router):"
+  check_fail "References to removed skill names (see directory.json deprecated_skills for the replacement):"
   printf '%s' "$removed_hits"
 fi
 

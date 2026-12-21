@@ -14,7 +14,6 @@
     "AGENT.md",
     "README.md",
     "docs/**",
-    "hooks/**",
     "scripts/**"
   ],
   "ignore": {

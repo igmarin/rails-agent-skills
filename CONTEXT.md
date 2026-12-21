@@ -1,17 +1,17 @@
 # Glossary
 
-## TDD Gate (Tests Gate Implementation)
+## Baseline
 
-The non-negotiable rule that implementation code cannot be written until a test exists, has been run, and has failed for the right reason. This is the foundational discipline of the library.
+`rails-baseline`: the one skill that loads with any Rails code change or review. It holds the house conventions, the service result contract, the RSpec style and the review severity scale.
 
-## Skill
+## Card
 
-An atomic unit of agent instructions stored in `SKILL.md` files. There are 38 public skills in this library, categorized by Rails development concern.
+An on-demand skill loaded only when the diff or task touches its area, for example `review-migration` for `db/migrate` changes. This pack has 8 cards plus the baseline.
 
-## Persona
+## Workflow
 
-A high-level orchestrator that chains multiple atomic skills into a complete development loop (e.g., `tdd`, `bug-fix`, `review`). There are 9 personas (`type: persona`) under `skills/<name>/`.
+`intake`, `heads-down` and `ship-gate` in agnostic-planning-skills. They own the loop (failing test, smallest change, commit, review, draft PR). This pack supplies the Rails rules they apply.
 
-## Skill Router
+## HITL gate
 
-A specialized skill (orchestrator) used to determine which atomic skills apply to a given user request.
+The only points where the agent stops for the user: production data, secrets, deploy, gem push or release, force push, history rewrite, data-deleting migrations, anything irreversible.

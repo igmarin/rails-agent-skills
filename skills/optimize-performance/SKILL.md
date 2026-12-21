@@ -2,20 +2,13 @@
 name: optimize-performance
 type: atomic
 license: MIT
-description: >
-  Use when investigating N+1s, slow queries, caching, or query plans in Rails.
-  Profile before changing code. Trigger words: N+1, slow, performance,
-  caching, EXPLAIN.
+description: Use when a Rails endpoint or query is slow, a diff adds associations used in loops, or the task mentions N+1, caching, counter caches, indexes or EXPLAIN plans.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   user-invocable: "true"
 ---
 
 # Optimize Performance
-
-Identify and fix performance bottlenecks in Rails applications.
-
-## Quick Reference
 
 | Tool | Use |
 |------|-----|
@@ -23,51 +16,18 @@ Identify and fix performance bottlenecks in Rails applications.
 | `rack-mini-profiler` | Endpoint timing breakdown |
 | `EXPLAIN ANALYZE` | Query plan analysis |
 
-## HARD-GATE
+## Loop
 
-```text
-NEVER optimize without a baseline measurement
-ALWAYS write a regression spec before optimizing (query count assertion)
-ALWAYS verify with EXPLAIN ANALYZE for database changes
+1. Measure a baseline: query count or timing for the endpoint, from logs or a profiler.
+2. Name the bottleneck: N+1 on an association, a missing index, a missing cache.
+3. Write a regression spec that pins the query count, and run it red.
+4. Apply the smallest fix (`includes`, an index, a counter cache, a cache block).
+5. Run the spec green. For database changes, compare `EXPLAIN ANALYZE` before and after.
+6. Report the numbers: queries before and after, and timing when measured.
 
-NEVER write the report as "I applied includes(:author), then wrote a spec
-to lock it in." The spec MUST be written and shown failing BEFORE the fix
-appears in your output. Reordering for narrative flow fails the audit even
-when the underlying work was correct.
-```
+A new index on a large table goes through `review-migration`.
 
-## Output Style
-
-When completing a performance optimization, output MUST follow this seven-step report order. Each step must appear in output:
-
-```markdown
-# Performance Optimization — [Description]
-
-## 1. Baseline
-<N> queries for <endpoint/action> — source: <log line / profiler output>
-
-## 2. Bottleneck
-<N+1 on association X / missing index on column Y> — tool: <bullet / rack-mini-profiler / EXPLAIN ANALYZE>
-
-## 3. Regression Spec — RED
-`make_database_queries(count: <N>)` at <path>:<line> — failure: expected <M>, got <N>
-
-## 4. Fix
-<path>:<line> — <includes(:association) / add_index / cache block>
-
-## 5. Regression Spec — GREEN
-Spec passes ✓ (<M> queries)
-
-## 6. EXPLAIN ANALYZE
-Before: Seq Scan, actual time=<X>ms → After: Index Scan, actual time=<Y>ms
-
-## 7. Quantified Improvement
-Queries: <N> → <M> | p95: <X>ms → <Y>ms
-```
-
-Language: English unless explicitly requested otherwise.
-
-## Extended Resources
+## Patterns
 
 **Less-Obvious Optimization**
 
@@ -115,10 +75,3 @@ External references:
 - [Active Record Querying](https://guides.rubyonrails.org/active_record_querying.html)
 - [rack-mini-profiler](https://github.com/MiniProfiler/rack-mini-profiler)
 - [Bullet gem](https://github.com/flyerhzm/bullet)
-
-## Integration
-
-| Skill | When to chain |
-|-------|---------------|
-| **write-tests** | For regression specs |
-| **review-migration** | When adding an index |
