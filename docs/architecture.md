@@ -19,16 +19,16 @@ Where a rule belongs, which files define the pack, and what each check reads. Fo
 | `skills/<name>/SKILL.md` | The skill. Frontmatter needs `name` (equal to the directory name), `type` and `description`. | `scripts/validate-skills.sh` |
 | `directory.json` | Registry: `skills` maps each name to its path; `deprecated_skills` maps each removed name to its replacement. `version` is the pack version. | `scripts/validate-skills.sh` |
 | `skills.sh.json` | Installer groups. Every name in it must be in `directory.json`. | `scripts/validate-skills.sh` |
-| `personal-evals/<scenario>/` | `task.md`, `criteria.json` (scores total 100) and `metadata.json` (follows `personal-evals/schema.json`). | `scripts/validate-evals.sh` |
+| `personal-evals/<scenario>/` | `task.md`, `criteria.json` (scores total 100) and `metadata.json` (needs `id` equal to the directory name, `target_type`, `target_name`, `context_mode` and `requires_companion_resources`). | `scripts/validate-evals.sh` |
 | `scripts/eval_context_builder.rb` | Wraps one `SKILL.md` in XML for an evaluator. It never follows links or loads sibling files. | `spec/eval_context_builder_spec.rb` |
 
 The `ruby-rails` profile in agnostic-planning-skills `profiles.json` lists this pack's skills by name. Add a new skill there too, or the profile does not install it.
 
 ## What `validate-skills.sh` enforces
 
-- `directory.json` and `skills.sh.json` are valid JSON, and every registered path exists on disk, and every `SKILL.md` on disk is registered.
+- `directory.json` and `skills.sh.json` are valid JSON. Every registered path exists on disk, and every `SKILL.md` on disk is registered.
 - Each description is at most 300 characters; a `SKILL.md` over 500 lines fails.
-- No tracked `.md` or `.json` file names a removed skill. Removed names are the `deprecated_skills` keys (minus the three still live in ruby-core-skills) plus a fixed list of removed sibling-pack names in the script. `CHANGELOG.md` and the `deprecated_skills` keys are exempt. Write about removed skills in `CHANGELOG.md` only.
+- No tracked `.md` or `.json` file names a removed skill. Removed names are the `deprecated_skills` keys (minus the three still live in ruby-core-skills) plus a fixed list of removed sibling-pack names in the script. `CHANGELOG.md`, the `deprecated_skills` keys and Claude Code's built-in `/code-review` command are exempt. Write about removed skills in `CHANGELOG.md` only.
 
 ## Required rules stay in `SKILL.md`
 

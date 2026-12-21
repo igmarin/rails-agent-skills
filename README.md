@@ -44,7 +44,7 @@ flowchart TD
   other["implement-authorization, implement-hotwire, optimize-performance, generate-api-collection"]
   hd -- "railties in Gemfile.lock, or rails in Gemfile or gemspec" --> rb
   hd -- "gemspec depends on rails, or lib/**/railtie.rb exists" --> re
-  sg -- "files the PR changes" --> rb
+  sg -- "review mode: same markers, on the files the PR changes" --> rb
   sg -- "diff touches db/migrate/" --> rm
   sg -- "controllers, policies, params, uploads, credentials, ENV" --> sc
   sg -- "app/jobs/ or perform_later" --> bj
@@ -57,7 +57,7 @@ flowchart TD
 
 ## Install
 
-The profile command at the top clones or updates the sibling repos next to `agnostic-planning-skills`, then installs this pack, ruby-core-skills and the workflow skills into `~/.agents/skills`. Run it again to update. Claude Code reads `~/.claude/skills`, so Claude Code users then run `bash scripts/link-claude-skills.sh` from the same checkout.
+The profile command at the top clones or updates the sibling repos next to `agnostic-planning-skills`, then installs this pack, ruby-core-skills and the 9 foundation skills from agnostic-planning-skills (the workflow plus planning skills) into `~/.agents/skills`. Run it again to update. Claude Code reads `~/.claude/skills`, so Claude Code users then run `bash scripts/link-claude-skills.sh` from the same checkout.
 
 Without cloning, install the three packs with `npx skills`:
 
@@ -71,7 +71,7 @@ Replace `'*'` with one name, for example `--skill security-check`, to install a 
 
 ## Upgrading from 8.x
 
-Version 9.0.0 cut the pack from 31 skills to 9. It removed 24 skills: the process rules moved to `heads-down` and `ship-gate`, and the Rails rules were merged into `rails-baseline`, `rails-engine` and `security-check`. [CHANGELOG.md](CHANGELOG.md) has the full table.
+Version 9.0.0 cut the pack from 31 skills to 9. It removed 24 skills: the process rules moved to `heads-down` and `ship-gate`, and the Rails rules were merged into `rails-baseline`, `rails-engine` and `security-check`, and one was dropped with no replacement. [CHANGELOG.md](CHANGELOG.md) has the full table.
 
 To look up a removed name, read its entry in `directory.json`:
 
@@ -81,6 +81,7 @@ jq '.deprecated_skills["<old-name>"]' directory.json
 
 - `moved_to` is the pack that holds the replacement (`igmarin/<repo>`, this pack included). `null` means removed with no replacement.
 - `new_name` is the replacement skill when its name differs.
+- `message` says in one line what to use instead.
 
 `rails-baseline` and `rails-engine` are new in 9.0.0. `npx skills update -g` refreshes installed skills but never adds new ones, so run the profile setup or `npx skills add` again.
 

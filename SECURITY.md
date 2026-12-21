@@ -45,7 +45,7 @@ Two review tools send a diff of this repository to Anthropic's API (Claude) thro
 - `.github/workflows/ocr-review.yml` runs on non-draft pull requests from this repository. Fork and Dependabot pull requests are skipped.
 - `scripts/ocr-review.sh` runs locally with the maintainer's own key (`OCR_CLAUDE_SVC_TOKEN`).
 
-CodeRabbit, a GitHub app, also reviews pull requests on its own service and posts comments (it commented on PR #125). `.coderabbit.yml` holds its settings.
+CodeRabbit, a GitHub app, also reviews pull requests on its own service and posts comments. `.coderabbit.yml` holds its settings.
 
 Document any other AI integration here before enabling it.
 
