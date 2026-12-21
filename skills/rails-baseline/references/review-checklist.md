@@ -10,7 +10,7 @@ Load when reviewing a large diff and you want a per-area prompt. Report only wha
 | Views | Logic that belongs in a helper or presenter; `raw` or `html_safe` on user content; hardcoded strings when the app uses I18n. |
 | Models | Callbacks that call external services or other aggregates; enums without explicit values; missing `dependent:` on `has_many`; validations the database does not back. |
 | Queries | Associations used in loops without `includes`; `present?` where `exists?` fits; `each` over large sets instead of `find_each`; interpolated SQL. |
-| Migrations | Schema change and backfill in one migration; index on a large table without `algorithm: :concurrently`; `NOT NULL` before backfill. Load `review-migration`. |
+| Migrations | Schema change and backfill in one migration; index on a large table without `algorithm: :concurrently` (Postgres); `NOT NULL` before backfill. Load `review-migration`. |
 | Sessions | Complex objects in the session; sensitive values in unsigned cookies. |
 | Caching | Cache keys that miss a dependency; caching per-user content in a shared key. |
 | Jobs | Objects passed instead of ids; no idempotency guard before a side effect; no `retry_on` or `discard_on`. Load `implement-background-job`. |
@@ -23,4 +23,4 @@ Anti-patterns worth a finding:
 - Hot-table migration mixed with a reversible schema change: split into separate deploys.
 - Callbacks doing I/O: keep callbacks to persistence concerns; move I/O to a service or job.
 
-Re-review after any Critical fix, after changes to queries, auth or migrations, and after more than three Medium fixes.
+After a Critical fix, or a fix touching queries, auth or migrations, rerun ship-gate's local review; it counts toward ship-gate's 2-round cap.

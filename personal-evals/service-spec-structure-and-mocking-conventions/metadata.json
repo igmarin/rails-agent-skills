@@ -3,5 +3,8 @@
   "target_type": "skill",
   "target_name": "rails-baseline",
   "context_mode": "skill_bundle_xml",
-  "requires_companion_resources": false
+  "requires_companion_resources": true,
+  "companion_resources": [
+    "skills/rails-baseline/references/specs.md"
+  ]
 }

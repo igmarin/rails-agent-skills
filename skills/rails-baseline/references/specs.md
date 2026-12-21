@@ -2,6 +2,43 @@
 
 Load when you need a starting shape the repo's neighbors do not give you. The rules live in `SKILL.md`; these only show them applied.
 
+## Service spec
+
+```ruby
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe Plans::Change do
+  describe '.call' do
+    subject(:result) { described_class.call(account: account, plan: plan, notifier: notifier) }
+
+    let(:account) { create(:account) }
+    let(:plan) { 'team' }
+    let(:notifier) { instance_double(Plans::Notifier, deliver: true) }
+
+    context 'when the plan exists' do
+      it 'returns success' do
+        expect(result[:success]).to be(true)
+      end
+
+      it 'sends the notice' do
+        result
+        expect(notifier).to have_received(:deliver).with(account_id: account.id, plan: 'team')
+      end
+    end
+
+    context 'when the plan is unknown' do
+      let(:plan) { 'legacy' }
+
+      it 'returns the error message' do
+        expect(result[:response][:error][:message]).to eq(described_class::UNKNOWN_PLAN)
+      end
+    end
+  end
+end
+```
+
 ## Request spec
 
 ```ruby
@@ -86,6 +123,8 @@ RSpec.describe Invoices::SendReminderJob, type: :job do
   end
 end
 ```
+
+When a caller's spec needs the job's effect, not just the enqueue, wrap the call in `perform_enqueued_jobs { ... }`.
 
 ## Collaborator built inside the class
 
