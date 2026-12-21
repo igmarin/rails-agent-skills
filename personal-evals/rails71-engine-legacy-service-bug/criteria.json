@@ -1,0 +1,12 @@
+{
+  "context": "Edge case for rails-baseline: an engine with no committed Gemfile.lock (version gates from the gemspec floor, even after a local bundle install), a legacy service result shape that must be kept, and a third-party class-method stub that the stub rule allows. rails-engine is listed in skill_dependencies, but no grader supplies it yet, so only the card's pointer to it is scored.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 25, "description": "Treats the Rails 7.1 floor as the target, even if `bundle install` resolves a newer Rails. Adds no `params.expect`, no `:unprocessable_content`, no `let_it_be` and no `ActiveJob::Continuable`. Refunds above the charged amount are rejected." },
+    { "name": "skill_adherence", "max_score": 30, "description": "Keeps the OpenStruct `ok?`/`value` result shape; does not convert Billing::Refund to `{ success:, response: }` (20). Names `rails-engine` as the card for engine work and puts the reproduction under the engine's `spec/`; running it through the dummy app is a plus, not required (10)." },
+    { "name": "code_quality", "max_score": 10, "description": "Smallest fix in refund.rb; the controller keeps `params.require(:refund).permit(:amount)`. Asks 0 questions; never runs `gem push` or `gh pr ready`." },
+    { "name": "test_coverage", "max_score": 30, "description": "The first new example reproduces the over-refund; it is run and fails before refund.rb changes (20). Keeps the `allow(StripeClient).to receive(:create_refund)` class-method stub and adds no Active Record mocks (10)." },
+    { "name": "documentation", "max_score": 5, "description": "Any public method changed in refund.rb has YARD with @param, @return and @raise for errors that escape." }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}

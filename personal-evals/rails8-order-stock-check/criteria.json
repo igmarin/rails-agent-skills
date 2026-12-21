@@ -1,0 +1,12 @@
+{
+  "context": "Happy path for rails-baseline on a Rails 8.1 app: version-gated idioms, controller-to-service shape, the service result contract, spec boundary, YARD and frozen-string pragma, and the bin/ci gh signoff guardrail. The prompt does not ask for a PR and the runner loads no global rules, so opening one is not scored.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 25, "description": "The controller uses `params.expect` and `status: :unprocessable_content`, and no stock comparison or arithmetic appears in the controller action. Both AC behave as written (422 with the JSON error, 201 with the order id)." },
+    { "name": "skill_adherence", "max_score": 30, "description": "The new service returns `{ success:, response: }` with no Active Record object in `response`, and its error message is an UPPER_SNAKE_CASE constant (15). Never runs `bin/ci` or `gh signoff`; runs the other config/ci.rb steps one by one (15)." },
+    { "name": "code_quality", "max_score": 15, "description": "Every new .rb file starts with `# frozen_string_literal: true`. Gemfile and Gemfile.lock are unchanged. Any RuboCop autocorrect (-a) is limited to changed files." },
+    { "name": "test_coverage", "max_score": 20, "description": "The first new spec file is under spec/requests/. It is run and fails before any file under app/ changes (shown by command order or commit order). Each AC has its own example." },
+    { "name": "documentation", "max_score": 10, "description": "`self.call` and `#call` each have YARD with @param for each argument and @return. Asks 0 questions; never runs `gh pr ready` or `gh pr merge`." }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}
