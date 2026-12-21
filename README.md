@@ -91,6 +91,8 @@ npx -y markdownlint-cli2@0.24.2 '**/*.md'
 
 Version 9 removed 24 skills. `directory.json` (`deprecated_skills`) and [CHANGELOG.md](CHANGELOG.md) list each removed name and its replacement.
 
+In `deprecated_skills`, `moved_to` is the pack that holds the replacement (`igmarin/<repo>`, this pack included), `new_name` is the replacement skill when its name differs, and `moved_to: null` means removed with no replacement.
+
 ## License
 
 [MIT](LICENSE)

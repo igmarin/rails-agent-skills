@@ -35,7 +35,7 @@ Blocking:
 
 - Each `directory.json` skill path exists on disk, and each disk skill is registered.
 - `skills.sh.json` groups list only registered skills.
-- A removed skill is added to `directory.json` `deprecated_skills` with its replacement, and the version is bumped.
+- A removed skill is added to `directory.json` `deprecated_skills` with its replacement, and the version is bumped. `moved_to` is the replacement's pack (`igmarin/<repo>`), plus `new_name` when the skill name differs; `moved_to: null` only when nothing replaces it.
 - `CHANGELOG.md` has an entry for added, removed or significantly changed skills.
 - README skill table matches `directory.json`.
 
