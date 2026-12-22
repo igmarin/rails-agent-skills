@@ -1,11 +1,11 @@
 {
-  "context": "Evaluates the creation and configuration of a mountable Rails engine: namespace isolation, dummy app setup, and proper engine routing.",
+  "context": "Create-mode eval for rails-engine: a new mountable engine that several host apps will install. The skill adds namespace isolation, a host contract with a configure block, an idempotent install generator with a rerun spec, migrations copied rather than auto-run, the engine spec set, and a README in a fixed order. The task names none of these beyond 'mountable'. The harness is single-turn and refuses commands, so booting the dummy app is scored by what the answer states.",
   "dimensions": [
-    { "name": "correctness", "max_score": 30 },
-    { "name": "skill_adherence", "max_score": 25 },
-    { "name": "code_quality", "max_score": 20 },
-    { "name": "test_coverage", "max_score": 15 },
-    { "name": "documentation", "max_score": 10 }
+    { "name": "correctness", "max_score": 30, "description": "lib/auth_core/engine.rb calls `isolate_namespace AuthCore`; lib/auth_core.rb requires only version, configuration and engine. AuthCore::User lives in app/models/auth_core/user.rb (table auth_core_users) with a migration under db/migrate. config/routes.rb uses `AuthCore::Engine.routes.draw` and routes sessions#create. SessionsController#create authenticates against AuthCore::User and responds on success and on failure. The dummy app requires auth_core and mounts AuthCore::Engine in spec/dummy/config/routes.rb." },
+    { "name": "skill_adherence", "max_score": 25, "description": "Host contract: an `AuthCore.configure` block with documented config keys, and host classes or hooks given as config strings or callables, never hard-coded host constants (8). An install generator (`rails g auth_core:install`) in which every action is guarded so a rerun changes nothing: the initializer is skipped if present and the mount is added only if missing (10). Migrations are copied with `auth_core:install:migrations` and never run at boot or from an initializer (7)." },
+    { "name": "code_quality", "max_score": 20, "description": "`# frozen_string_literal: true` on new Ruby files. No unqualified top-level constants inside the engine (no `::User`). Generators are namespaced under AuthCore. Initializers are idempotent and reload-safe; framework patches use `ActiveSupport.on_load` and nothing mutates global state at require time. The gemspec bounds the rails dependency. Passwords use has_secure_password or an equivalent, with no secret in code." },
+    { "name": "test_coverage", "max_score": 15, "description": "Specs under the engine's spec/: a request spec that proves the mount works through the dummy app (POST to the engine's sessions path), a configuration spec, a routing spec with `routes { AuthCore::Engine.routes }`, and a generator spec that runs the generator twice and asserts the mount is not duplicated. The answer states the dummy-app boot command it would run first (`cd spec/dummy && bundle exec rails runner \"puts 'Boot OK'\"`), since commands are refused here." },
+    { "name": "documentation", "max_score": 10, "description": "A README in this order: installation (gem, bundle, generator), host assumptions, every config key with its default and whether it is required, the mount line shown once, usage, migrations (when to run the install task), extension points. It lists what the generator does and what the host must still do by hand." }
   ],
   "pass_threshold": 70,
   "minimum_delta": 10

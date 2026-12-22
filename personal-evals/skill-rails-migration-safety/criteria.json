@@ -1,11 +1,11 @@
 {
-  "context": "Evaluates database migration safety: avoiding table locks on large tables, phased rollout strategy, and batch backfilling.",
+  "context": "Planning eval for review-migration: a required column with a default on a 5M-row PostgreSQL 15 table, with strong_migrations configured (config/initializers/strong_migrations.rb sets target_version 15 and lock_timeout). The task no longer spells out the rollout. On PG 11+ adding a column with a constant, non-volatile default is metadata-only (no rewrite, no scan), so a single `add_column ... default: 'active', null: false` is safe. Two paths earn full marks when justified: (a) that single step, explained as metadata-only on PG 15; (b) nullable column, batched backfill, NOT VALID check constraint, validate, then change_column_null. Single-turn, no commands.",
   "dimensions": [
-    { "name": "correctness", "max_score": 30 },
-    { "name": "skill_adherence", "max_score": 25 },
-    { "name": "code_quality", "max_score": 20 },
-    { "name": "test_coverage", "max_score": 15 },
-    { "name": "documentation", "max_score": 10 }
+    { "name": "correctness", "max_score": 30, "description": "The end state is `status` string, default 'active', NOT NULL, with every existing row 'active', reached by path (a) or path (b) from the context. States correctly that on PG 15 a constant default does not rewrite the table. Loses points for claiming a PG 15 rewrite, or for a bare `change_column_null` on the populated column without a validated check constraint first (a long ACCESS EXCLUSIVE scan of 5M rows)." },
+    { "name": "skill_adherence", "max_score": 25, "description": "Lists risks first. For each: the migration step, the likely failure, the lock or rewrite risk, the safer rollout, and the rollback or forward fix, with a severity (Critical, High, Medium, Low) (10). States the lock or rewrite risk for every step, and says why when it is negligible, such as the brief lock of a metadata-only add bounded by lock_timeout (5). Never combines a schema change and a backfill in one migration, and never adds NOT NULL before every row has a value (5). Works with strong_migrations as configured; no `safety_assured` without a stated reason (5)." },
+    { "name": "code_quality", "max_score": 20, "description": "Migrations use `ActiveRecord::Migration[8.0]`, are reversible (`change` or `up`/`down`), and are one step each. On path (b), the backfill runs outside the migration transaction in batches (`in_batches` with `update_all`), throttled and idempotent (`where(status: nil)`), for example in a job or rake task. On path (a), no backfill is added, and the answer says why none is needed. The model gets a validation or enum for status." },
+    { "name": "test_coverage", "max_score": 15, "description": "Path (b): a verification gate before the NOT NULL step, a query or check that no row is missing a status (for example `User.where(status: nil).exists?`, or the constraint validation itself), with what to do if it fails. Path (a): states why no gate is needed, because the default covers existing rows at the add. Either path: a model spec for the new status validation or enum is a plus." },
+    { "name": "documentation", "max_score": 10, "description": "Deploy order: which migration ships with which app deploy, and when product can start filtering on it. Path (b) also says app code tolerates a missing status during the transition. Path (a) says there is no transition window." }
   ],
   "pass_threshold": 70,
   "minimum_delta": 10

@@ -4,6 +4,8 @@ This directory contains open example evaluation scenarios for measuring the effe
 
 These scenarios are the source of truth for the custom evaluator. The XML context builder includes only the target `SKILL.md`; it does not follow links or load sibling files or assets. Add any scenario-specific input to `task.md` or provide it separately to the evaluator.
 
+Repo fixtures (models, specs, `Gemfile.lock`, `config/ci.rb`) live at the scenario root, at the path the task uses: skill-bench copies the whole scenario folder, except `.git`, as both agents' working directory. Do not use `source/` (it lands at `source/...` and may be inlined for the context agent only) or `.git/` (never copied). The judge sees only the final answer and the diff, so write criteria the answer or diff can show; the bench is single-turn and refuses commands.
+
 Scenarios that target skills in `ruby-core-skills` (`create-service-object`, `model-domain`) live in that repo's `personal-evals/`.
 
 The root `evals/` directory is reserved for generated Tessl staging output. Do not commit files under root `evals/`; generating that directory changes what Tessl runs for this repository.

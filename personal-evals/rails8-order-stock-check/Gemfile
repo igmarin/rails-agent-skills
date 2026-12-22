@@ -1,0 +1,19 @@
+# frozen_string_literal: true
+
+source 'https://rubygems.org'
+
+gem 'pg', '~> 1.5'
+gem 'puma', '>= 5.0'
+gem 'pundit', '~> 2.4'
+gem 'rails', '~> 8.1.1'
+
+group :development, :test do
+  gem 'brakeman', require: false
+  gem 'rspec-rails', '~> 8.0'
+  gem 'rubocop-rails-omakase', require: false
+  gem 'test-prof', '~> 1.4'
+end
+
+group :test do
+  gem 'webmock', '~> 3.25'
+end
