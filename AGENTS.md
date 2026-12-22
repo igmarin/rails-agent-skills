@@ -1,7 +1,7 @@
 # Repository guidance
 
 - `directory.json` is the registry. Keep each registered skill path valid.
-- Continue only work authorized by the user; obtain authorization before beginning additional work or actions that require it.
+- Do the work the user asked for and list other ideas as follow-ups.
 - Use the `ruby-rails` profile with `ruby-core-skills`; the workflow skills (`intake`, `heads-down`, `ship-gate`) are in `agnostic-planning-skills`.
 - Behavior changes need focused evidence. Reviews, docs, setup, and mechanical changes do not inherit a TDD gate.
 - Pause only for production data, secrets, deploy, gem push or release, force push, history rewrite, data-deleting migrations, or irreversible actions.
