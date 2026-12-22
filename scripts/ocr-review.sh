@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Review changes with ocr (open-code-review) and Claude Opus 5.6, medium effort.
-# CI uses Sonnet 5.5 (.github/workflows/ocr-review.yml). Arguments go to `ocr review`:
+# CI uses Sonnet 5.6 (.github/workflows/ocr-review.yml). Arguments go to `ocr review`:
 #   scripts/ocr-review.sh                # uncommitted changes
 #   scripts/ocr-review.sh --from main    # this branch
 # Needs: npm i -g @alibaba-group/open-code-review, and OCR_CLAUDE_SVC_TOKEN.

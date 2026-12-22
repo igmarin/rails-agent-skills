@@ -36,7 +36,7 @@ jobs:
           ocr_version: '1.14.16'
           llm_url: https://api.anthropic.com
           llm_auth_token: ${{ secrets.OCR_CLAUDE_SVC_TOKEN }}
-          llm_model: claude-sonnet-5-5
+          llm_model: claude-sonnet-5-6
           llm_use_anthropic: 'true'
           llm_protocol: anthropic
           # The model's own effort; `effort` below is ocr's review rounds.
