@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Review changes with ocr (open-code-review) and Claude Opus 5.5, medium effort.
+# Review changes with ocr (open-code-review) and Claude Opus 5.6, medium effort.
 # CI uses Sonnet 5.5 (.github/workflows/ocr-review.yml). Arguments go to `ocr review`:
 #   scripts/ocr-review.sh                # uncommitted changes
 #   scripts/ocr-review.sh --from main    # this branch
@@ -20,7 +20,7 @@ cat > "$OCR_HOME/config.json" << 'JSON'
   "effort": "medium",
   "providers": {
     "anthropic": {
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "extra_body": {"output_config": {"effort": "medium"}}
     }
   }
