@@ -31,7 +31,7 @@ jobs:
     steps:
       # The action does its own full-depth checkout of the PR.
       - name: Run ocr review
-        uses: alibaba/open-code-review@0ec4f613d66e1d291b7d424f154235bebafc58bb # v1.14.16
+        uses: alibaba/open-code-review@e5fa828b46402260be812065b284e84211358f4e # v1.15.2
         with:
           ocr_version: '1.14.16'
           llm_url: https://api.anthropic.com
